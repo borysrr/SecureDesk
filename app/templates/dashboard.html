@@ -1,0 +1,38 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard - SecureDesk{% endblock %}
+
+{% block content %}
+
+<h1>Welcome, {{ current_user.username }}</h1>
+
+<p>Your SecureDesk support dashboard.</p>
+
+<section class="features">
+
+    <div class="card">
+        <h2>Account Details</h2>
+
+        <p>Username: {{ current_user.username }}</p>
+
+        <p>Email: {{ current_user.email }}</p>
+
+        <p>Role: {{ current_user.role }}</p>
+    </div>
+
+    <div class="card">
+        <h2>My Tickets</h2>
+
+        <p>Ticket management is coming soon.</p>
+    </div>
+
+    <div class="card">
+        <h2>IT Support</h2>
+
+        <p>Submit and track your IT support requests.</p>
+    </div>
+
+</section>
+
+{% endblock %}

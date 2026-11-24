@@ -129,3 +129,74 @@ been independently verified.
 ### Associated Git Commit
 
 7dbf389
+
+
+
+---------------
+
+
+
+
+---
+
+## AI-003: Authentication Implementation
+
+Date: 24 November 2026
+AI Tool: ChatGPT
+Model: GPT-6.2
+Development Stage: v0 - Baseline
+Responsible Member: [Your name]
+
+### Purpose
+
+Implement user registration, authentication,
+logout, session handling and an employee dashboard.
+
+### Representative Prompt
+
+Continuation of the step-by-step development
+of the SecureDesk application, focusing on
+registration and authentication.
+
+### AI-Generated Output
+
+- Flask-Login configuration
+- Flask-WTF CSRF protection
+- Environment-based secret key configuration
+- UserMixin integration
+- Registration route
+- Login and logout routes
+- Password hashing and password verification
+- Authenticated dashboard
+- Registration and login templates
+- Navigation and CSS styling
+
+### Affected Files
+
+- app/__init__.py
+- app/models.py
+- app/routes.py
+- app/templates/base.html
+- app/templates/register.html
+- app/templates/login.html
+- app/templates/dashboard.html
+- app/static/css/style.css
+- requirements.txt
+
+### Independent Human Verification
+
+[Record the actual results of the registration,
+login, logout, incorrect password, dashboard
+access and database inspection tests.]
+
+### Limitations
+
+Advanced authentication hardening, login rate
+limiting and explicit session expiration have
+not yet been implemented.
+
+Dedicated security verification remains pending.
+
+### Associated Git Commit
+
+Pending.
