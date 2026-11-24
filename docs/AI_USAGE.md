@@ -380,4 +380,4 @@ Formal security verification remains pending.
 
 ### Associated Git Commit
 
-Pending.
+5215d58
