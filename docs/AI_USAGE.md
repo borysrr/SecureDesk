@@ -504,3 +504,50 @@ pending.
 ### Associated Git Commit
 
 d982bba
+
+
+---
+
+## AI-009: Baseline Finalisation
+
+Date: 24 November 2026
+AI Tool: ChatGPT
+Model: GPT-6.2
+Development Stage: v0 - Baseline
+Responsible Member: [Your name]
+
+### Purpose
+
+Finalise the functional baseline application,
+installation documentation and acceptance testing.
+
+### AI-Generated Output
+
+- README installation instructions
+- Dependency documentation generation script
+- Functional acceptance testing checklist
+- Evidence organisation structure
+- Development port change from 5000 to 5001
+
+### Affected Files
+
+- README.md
+- run.py
+- docs/DEPENDENCIES.md
+- docs/V0_FUNCTIONAL_TESTS.md
+
+### Independent Human Verification
+
+[Record actual testing results and checks performed.]
+
+### Limitations
+
+The exact cause of the port 5000 access error
+was not independently confirmed.
+
+Formal security hardening and independent
+security verification remain pending.
+
+### Associated Git Commit
+
+Pending.
