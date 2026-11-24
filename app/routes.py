@@ -17,7 +17,8 @@ from sqlalchemy.exc import IntegrityError
 
 from app import db
 from flask import abort
-from app.models import User, Ticket
+from app.models import User, Ticket, Comment
+from sqlalchemy import delete
 
 
 main = Blueprint("main", __name__)
@@ -182,3 +183,112 @@ def create_ticket():
         return redirect(url_for("main.dashboard"))
 
     return render_template("create_ticket.html")
+
+
+# Retrieve an employee's own ticket
+def get_owned_ticket(ticket_id):
+
+    ticket = db.get_or_404(Ticket, ticket_id)
+
+    if current_user.role != "employee":
+        abort(403)
+
+    if ticket.created_by != current_user.id:
+        abort(403)
+
+    return ticket
+
+
+# View ticket details
+@main.route("/tickets/<int:ticket_id>")
+@login_required
+def view_ticket(ticket_id):
+
+    ticket = get_owned_ticket(ticket_id)
+
+    return render_template(
+        "view_ticket.html",
+        ticket=ticket
+    )
+
+
+# Edit a support ticket
+@main.route(
+    "/tickets/<int:ticket_id>/edit",
+    methods=["GET", "POST"]
+)
+@login_required
+def edit_ticket(ticket_id):
+
+    ticket = get_owned_ticket(ticket_id)
+
+    if request.method == "POST":
+
+        title = request.form.get("title", "").strip()
+
+        description = request.form.get(
+            "description", ""
+        ).strip()
+
+        priority = request.form.get("priority", "Medium")
+
+        if not title or len(title) > 150:
+            flash("Enter a valid ticket title.")
+            return render_template(
+                "edit_ticket.html", ticket=ticket
+            )
+
+        if not description or len(description) > 5000:
+            flash("Enter a valid description.")
+            return render_template(
+                "edit_ticket.html", ticket=ticket
+            )
+
+        if priority not in ["Low", "Medium", "High"]:
+            flash("Invalid ticket priority.")
+            return render_template(
+                "edit_ticket.html", ticket=ticket
+            )
+
+        ticket.title = title
+        ticket.description = description
+        ticket.priority = priority
+
+        db.session.commit()
+
+        flash("Ticket updated successfully.")
+
+        return redirect(
+            url_for("main.view_ticket", ticket_id=ticket.id)
+        )
+
+    return render_template(
+        "edit_ticket.html",
+        ticket=ticket
+    )
+
+
+# Delete a support ticket
+@main.route(
+    "/tickets/<int:ticket_id>/delete",
+    methods=["POST"]
+)
+@login_required
+def delete_ticket(ticket_id):
+
+    ticket = get_owned_ticket(ticket_id)
+
+    # Remove associated comments first
+    db.session.execute(
+        delete(Comment).where(
+            Comment.ticket_id == ticket.id
+        )
+    )
+
+    db.session.delete(ticket)
+    db.session.commit()
+
+    flash("Ticket deleted successfully.")
+
+    return redirect(url_for("main.dashboard"))
+

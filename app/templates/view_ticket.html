@@ -1,0 +1,72 @@
+
+{% extends "base.html" %}
+
+{% block title %}Ticket Details - SecureDesk{% endblock %}
+
+{% block content %}
+
+<div class="card ticket-details">
+
+    <p>Support Ticket #{{ ticket.id }}</p>
+
+    <h1>{{ ticket.title }}</h1>
+
+    <div class="ticket-meta">
+
+        <span class="priority priority-{{ ticket.priority|lower }}">
+            {{ ticket.priority }}
+        </span>
+
+        <span class="ticket-status">
+            {{ ticket.status }}
+        </span>
+
+    </div>
+
+    <p>
+        Created:
+        {{ ticket.created_at.strftime('%d %b %Y, %H:%M') }}
+        UTC
+    </p>
+
+    <hr>
+
+    <h2>Description</h2>
+
+    <p class="ticket-description">{{ ticket.description }}</p>
+
+    <hr>
+
+    <div class="ticket-actions">
+
+        <a class="action-btn"
+           href="{{ url_for('main.edit_ticket',
+                            ticket_id=ticket.id) }}">
+            Edit Ticket
+        </a>
+
+        <form method="POST"
+              action="{{ url_for('main.delete_ticket',
+                                 ticket_id=ticket.id) }}"
+              onsubmit="return confirm('Delete this ticket permanently?');">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button type="submit" class="delete-btn">
+                Delete Ticket
+            </button>
+
+        </form>
+
+        <a class="secondary-btn"
+           href="{{ url_for('main.dashboard') }}">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

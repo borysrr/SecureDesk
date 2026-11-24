@@ -287,3 +287,79 @@ footer {
     background: #dbeafe;
     color: #1e40af;
 }
+
+
+/* Ticket details and actions */
+
+.ticket-details {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 35px;
+}
+
+.ticket-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.ticket-description {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+    min-height: 100px;
+}
+
+.ticket-details hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 25px 0;
+}
+
+.ticket-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.delete-btn {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+.secondary-btn {
+    display: inline-block;
+    background: #e2e8f0;
+    color: #334155;
+    padding: 12px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.secondary-btn:hover {
+    background: #cbd5e1;
+}
+
+.ticket-link {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.ticket-link:hover {
+    text-decoration: underline;
+}
