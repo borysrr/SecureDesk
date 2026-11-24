@@ -429,3 +429,36 @@ footer {
     margin-top: 12px;
     font-size: 14px;
 }
+
+
+/* Support agent functionality */
+
+.status-section form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.status-section select {
+    padding: 12px 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: white;
+    font-size: 15px;
+}
+
+.status-section button {
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.comment-content {
+    margin: 12px 0 0;
+}
+
+.ticket-description {
+    min-height: auto;
+    overflow-wrap: anywhere;
+}

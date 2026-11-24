@@ -7,7 +7,11 @@
 
 <h1>Welcome, {{ current_user.username }}</h1>
 
-<p>Your SecureDesk support dashboard.</p>
+{% if current_user.role == "employee" %}
+    <p>Your SecureDesk employee dashboard.</p>
+{% elif current_user.role == "agent" %}
+    <p>Your SecureDesk support agent dashboard.</p>
+{% endif %}
 
 <section class="features">
 
@@ -19,29 +23,48 @@
     </div>
 
     <div class="card">
-        <h2>Total Tickets</h2>
+
+        {% if current_user.role == "agent" %}
+            <h2>Assigned Tickets</h2>
+        {% else %}
+            <h2>Total Tickets</h2>
+        {% endif %}
+
         <p class="ticket-count">{{ tickets|length }}</p>
+
     </div>
 
     <div class="card">
-        <h2>IT Support</h2>
-        <p>Need assistance with an IT issue?</p>
 
         {% if current_user.role == "employee" %}
+
+            <h2>IT Support</h2>
+            <p>Need assistance with an IT issue?</p>
 
             <a class="action-btn"
                href="{{ url_for('main.create_ticket') }}">
                 + Create Ticket
             </a>
 
+        {% elif current_user.role == "agent" %}
+
+            <h2>Support Workspace</h2>
+            <p>Review assigned tickets, respond to
+               employees and resolve IT issues.</p>
+
         {% endif %}
+
     </div>
 
 </section>
 
 <section class="ticket-section">
 
-    <h2>My Support Tickets</h2>
+    {% if current_user.role == "agent" %}
+        <h2>My Assigned Tickets</h2>
+    {% else %}
+        <h2>My Support Tickets</h2>
+    {% endif %}
 
     {% if tickets %}
 
@@ -66,19 +89,18 @@
                     <tr>
                         <td>#{{ ticket.id }}</td>
 
-                        
-<td>
-    <a class="ticket-link"
-       href="{{ url_for('main.view_ticket',
-                        ticket_id=ticket.id) }}">
-        {{ ticket.title }}
-    </a>
-</td>
-
+                        <td>
+                            <a class="ticket-link"
+                               href="{{ url_for(
+                                   'main.view_ticket',
+                                   ticket_id=ticket.id
+                               ) }}">
+                                {{ ticket.title }}
+                            </a>
+                        </td>
 
                         <td>
-                            <span class="priority
-                                priority-{{ ticket.priority|lower }}">
+                            <span class="priority priority-{{ ticket.priority|lower }}">
                                 {{ ticket.priority }}
                             </span>
                         </td>
@@ -107,7 +129,13 @@
     {% else %}
 
         <div class="card">
-            <p>You have not created any support tickets yet.</p>
+
+            {% if current_user.role == "agent" %}
+                <p>No tickets have been assigned to you.</p>
+            {% else %}
+                <p>You have not created any support tickets yet.</p>
+            {% endif %}
+
         </div>
 
     {% endif %}

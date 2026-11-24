@@ -107,15 +107,29 @@ def login():
 
 # User dashboard
 
+
 @main.route("/dashboard")
 @login_required
 def dashboard():
 
-    tickets = db.session.execute(
-        db.select(Ticket)
-        .filter_by(created_by=current_user.id)
-        .order_by(Ticket.created_at.desc())
-    ).scalars().all()
+    if current_user.role == "employee":
+
+        tickets = db.session.execute(
+            db.select(Ticket)
+            .filter_by(created_by=current_user.id)
+            .order_by(Ticket.created_at.desc())
+        ).scalars().all()
+
+    elif current_user.role == "agent":
+
+        tickets = db.session.execute(
+            db.select(Ticket)
+            .filter_by(assigned_to=current_user.id)
+            .order_by(Ticket.created_at.desc())
+        ).scalars().all()
+
+    else:
+        abort(403)
 
     return render_template(
         "dashboard.html",
@@ -199,13 +213,30 @@ def get_owned_ticket(ticket_id):
     return ticket
 
 
+# Check whether a user can access a ticket
+def get_accessible_ticket(ticket_id):
+
+    ticket = db.get_or_404(Ticket, ticket_id)
+
+    if current_user.role == "employee":
+        if ticket.created_by == current_user.id:
+            return ticket
+
+    elif current_user.role == "agent":
+        if ticket.assigned_to == current_user.id:
+            return ticket
+
+    abort(403)
+
+
+
 # View ticket details
 
 @main.route("/tickets/<int:ticket_id>")
 @login_required
 def view_ticket(ticket_id):
 
-    ticket = get_owned_ticket(ticket_id)
+    ticket = get_accessible_ticket(ticket_id)
 
     comments = db.session.execute(
         db.select(Comment, User.username)
@@ -311,7 +342,7 @@ def delete_ticket(ticket_id):
 @login_required
 def add_comment(ticket_id):
 
-    ticket = get_owned_ticket(ticket_id)
+    ticket = get_accessible_ticket(ticket_id)
 
     content = request.form.get("content", "").strip()
 
@@ -337,3 +368,45 @@ def add_comment(ticket_id):
     return redirect(
         url_for("main.view_ticket", ticket_id=ticket.id)
     )
+
+
+# Update ticket status
+@main.route(
+    "/tickets/<int:ticket_id>/status",
+    methods=["POST"]
+)
+@login_required
+def update_status(ticket_id):
+
+    if current_user.role != "agent":
+        abort(403)
+
+    ticket = get_accessible_ticket(ticket_id)
+
+    status = request.form.get("status", "")
+
+    allowed_statuses = [
+        "Open",
+        "In Progress",
+        "Resolved"
+    ]
+
+    if status not in allowed_statuses:
+        flash("Invalid ticket status.")
+
+        return redirect(
+            url_for("main.view_ticket",
+                    ticket_id=ticket.id)
+        )
+
+    ticket.status = status
+
+    db.session.commit()
+
+    flash("Ticket status updated successfully.")
+
+    return redirect(
+        url_for("main.view_ticket",
+                ticket_id=ticket.id)
+    )
+

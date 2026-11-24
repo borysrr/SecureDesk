@@ -33,94 +33,140 @@
 
     <h2>Description</h2>
 
-    
-<section class="comments-section">
+    <p class="ticket-description">{{ ticket.description }}</p>
 
-    <h2>Ticket Conversation</h2>
+    <hr>
 
-    {% if comments %}
+    {% if current_user.role == "agent" %}
 
-        {% for comment, author in comments %}
+        <section class="status-section">
 
-            <div class="comment-card">
+            <h2>Update Ticket Status</h2>
 
-                <div class="comment-header">
+            <form method="POST"
+                  action="{{ url_for('main.update_status',
+                                     ticket_id=ticket.id) }}">
 
-                    <strong>{{ author }}</strong>
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
 
-                    <span>
-                        {{ comment.created_at.strftime(
-                            '%d %b %Y, %H:%M'
-                        ) }} UTC
-                    </span>
+                <select name="status">
 
-                </div>
+                    {% for status in ["Open", "In Progress", "Resolved"] %}
 
-                <p class="comment-content">
-                    {{ comment.content }}
-                </p>
+                        <option value="{{ status }}"
+                            {% if ticket.status == status %}
+                                selected
+                            {% endif %}>
+                            {{ status }}
+                        </option>
 
-            </div>
+                    {% endfor %}
 
-        {% endfor %}
+                </select>
 
-    {% else %}
+                <button type="submit" class="action-btn">
+                    Update Status
+                </button>
 
-        <p>No comments have been added yet.</p>
+            </form>
+
+        </section>
+
+        <hr>
 
     {% endif %}
 
-    <form method="POST"
-          class="comment-form"
-          action="{{ url_for('main.add_comment',
-                             ticket_id=ticket.id) }}">
+    <section class="comments-section">
 
-        <input type="hidden"
-               name="csrf_token"
-               value="{{ csrf_token() }}">
+        <h2>Ticket Conversation</h2>
 
-        <label for="content">Add a Comment</label>
+        {% if comments %}
 
-        <textarea id="content"
-                  name="content"
-                  rows="4"
-                  maxlength="2000"
-                  placeholder="Write your comment..."
-                  required></textarea>
+            {% for comment, author in comments %}
 
-        <button type="submit" class="action-btn">
-            Post Comment
-        </button>
+                <div class="comment-card">
 
-    </form>
+                    <div class="comment-header">
 
-</section>
+                        <strong>{{ author }}</strong>
 
-<hr>
+                        <span>
+                            {{ comment.created_at.strftime(
+                                '%d %b %Y, %H:%M'
+                            ) }} UTC
+                        </span>
 
+                    </div>
 
-    <div class="ticket-actions">
+                    <p class="comment-content">{{ comment.content }}</p>
 
-        <a class="action-btn"
-           href="{{ url_for('main.edit_ticket',
-                            ticket_id=ticket.id) }}">
-            Edit Ticket
-        </a>
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No comments have been added yet.</p>
+
+        {% endif %}
 
         <form method="POST"
-              action="{{ url_for('main.delete_ticket',
-                                 ticket_id=ticket.id) }}"
-              onsubmit="return confirm('Delete this ticket permanently?');">
+              class="comment-form"
+              action="{{ url_for('main.add_comment',
+                                 ticket_id=ticket.id) }}">
 
             <input type="hidden"
                    name="csrf_token"
                    value="{{ csrf_token() }}">
 
-            <button type="submit" class="delete-btn">
-                Delete Ticket
+            <label for="content">Add a Comment</label>
+
+            <textarea id="content"
+                      name="content"
+                      rows="4"
+                      maxlength="2000"
+                      placeholder="Write your comment..."
+                      required></textarea>
+
+            <button type="submit" class="action-btn">
+                Post Comment
             </button>
 
         </form>
+
+    </section>
+
+    <hr>
+
+    <div class="ticket-actions">
+
+        {% if current_user.role == "employee"
+              and ticket.created_by == current_user.id %}
+
+            <a class="action-btn"
+               href="{{ url_for('main.edit_ticket',
+                                ticket_id=ticket.id) }}">
+                Edit Ticket
+            </a>
+
+            <form method="POST"
+                  action="{{ url_for('main.delete_ticket',
+                                     ticket_id=ticket.id) }}"
+                  onsubmit="return confirm('Delete this ticket permanently?');">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit" class="delete-btn">
+                    Delete Ticket
+                </button>
+
+            </form>
+
+        {% endif %}
 
         <a class="secondary-btn"
            href="{{ url_for('main.dashboard') }}">
