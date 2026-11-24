@@ -16,7 +16,8 @@ from werkzeug.security import (
 from sqlalchemy.exc import IntegrityError
 
 from app import db
-from app.models import User
+from flask import abort
+from app.models import User, Ticket
 
 
 main = Blueprint("main", __name__)
@@ -104,10 +105,21 @@ def login():
 
 
 # User dashboard
+
 @main.route("/dashboard")
 @login_required
 def dashboard():
-    return render_template("dashboard.html")
+
+    tickets = db.session.execute(
+        db.select(Ticket)
+        .filter_by(created_by=current_user.id)
+        .order_by(Ticket.created_at.desc())
+    ).scalars().all()
+
+    return render_template(
+        "dashboard.html",
+        tickets=tickets
+    )
 
 
 # User logout
@@ -120,3 +132,53 @@ def logout():
     flash("You have been logged out.")
 
     return redirect(url_for("main.login"))
+
+
+# Create a support ticket
+@main.route("/tickets/create", methods=["GET", "POST"])
+@login_required
+def create_ticket():
+
+    if current_user.role != "employee":
+        abort(403)
+
+    if request.method == "POST":
+
+        title = request.form.get("title", "").strip()
+
+        description = request.form.get(
+            "description", ""
+        ).strip()
+
+        priority = request.form.get(
+            "priority", "Medium"
+        )
+
+        if not title or len(title) > 150:
+            flash("Enter a valid ticket title.")
+            return render_template("create_ticket.html")
+
+        if not description or len(description) > 5000:
+            flash("Enter a valid ticket description.")
+            return render_template("create_ticket.html")
+
+        if priority not in ["Low", "Medium", "High"]:
+            flash("Invalid ticket priority.")
+            return render_template("create_ticket.html")
+
+        ticket = Ticket(
+            title=title,
+            description=description,
+            priority=priority,
+            status="Open",
+            created_by=current_user.id
+        )
+
+        db.session.add(ticket)
+        db.session.commit()
+
+        flash("Support ticket created successfully.")
+
+        return redirect(url_for("main.dashboard"))
+
+    return render_template("create_ticket.html")

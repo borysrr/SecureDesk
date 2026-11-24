@@ -1,0 +1,66 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Ticket - SecureDesk{% endblock %}
+
+{% block content %}
+
+<div class="auth-card ticket-form">
+
+    <h1>Create Support Ticket</h1>
+
+    <p>Describe your IT issue and our support team
+       will assist you.</p>
+
+    <form method="POST">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label for="title">Ticket Title</label>
+
+        <input type="text"
+               id="title"
+               name="title"
+               placeholder="Brief summary of your issue"
+               maxlength="150"
+               required>
+
+        <label for="description">Description</label>
+
+        <textarea id="description"
+                  name="description"
+                  rows="6"
+                  maxlength="5000"
+                  placeholder="Describe the issue in detail"
+                  required></textarea>
+
+        <label for="priority">Priority</label>
+
+        <select id="priority" name="priority">
+
+            <option value="Low">Low</option>
+
+            <option value="Medium" selected>
+                Medium
+            </option>
+
+            <option value="High">High</option>
+
+        </select>
+
+        <button type="submit" class="btn">
+            Submit Ticket
+        </button>
+
+    </form>
+
+    <p>
+        <a href="{{ url_for('main.dashboard') }}">
+            Back to Dashboard
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

@@ -13,25 +13,96 @@
 
     <div class="card">
         <h2>Account Details</h2>
-
         <p>Username: {{ current_user.username }}</p>
-
         <p>Email: {{ current_user.email }}</p>
-
         <p>Role: {{ current_user.role }}</p>
     </div>
 
     <div class="card">
-        <h2>My Tickets</h2>
-
-        <p>Ticket management is coming soon.</p>
+        <h2>Total Tickets</h2>
+        <p class="ticket-count">{{ tickets|length }}</p>
     </div>
 
     <div class="card">
         <h2>IT Support</h2>
+        <p>Need assistance with an IT issue?</p>
 
-        <p>Submit and track your IT support requests.</p>
+        {% if current_user.role == "employee" %}
+
+            <a class="action-btn"
+               href="{{ url_for('main.create_ticket') }}">
+                + Create Ticket
+            </a>
+
+        {% endif %}
     </div>
+
+</section>
+
+<section class="ticket-section">
+
+    <h2>My Support Tickets</h2>
+
+    {% if tickets %}
+
+        <div class="table-wrapper">
+
+            <table class="ticket-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for ticket in tickets %}
+
+                    <tr>
+                        <td>#{{ ticket.id }}</td>
+
+                        <td>{{ ticket.title }}</td>
+
+                        <td>
+                            <span class="priority
+                                priority-{{ ticket.priority|lower }}">
+                                {{ ticket.priority }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="ticket-status">
+                                {{ ticket.status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ ticket.created_at.strftime(
+                                '%d %b %Y'
+                            ) }}
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="card">
+            <p>You have not created any support tickets yet.</p>
+        </div>
+
+    {% endif %}
 
 </section>
 
