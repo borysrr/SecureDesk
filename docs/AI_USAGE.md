@@ -66,4 +66,66 @@ verified at this stage.
 
 ### Associated Git Commit
 
+7dbf389
+
+
+
+--------------------------------------------
+
+
+
+
+
+---
+
+## AI-002: Database Implementation
+
+Date: 24 November 2026
+AI Tool: ChatGPT
+Model: GPT-6.2
+Development Stage: v0 - Baseline
+Responsible Member: [Your name]
+
+### Purpose
+
+Implement persistent SQLite storage using Flask-SQLAlchemy
+for the SecureDesk application.
+
+### Representative Prompt
+
+Continuation of the request to develop SecureDesk
+from scratch, step by step.
+
+### AI-Generated Output
+
+- SQLite database configuration
+- User database model
+- Ticket database model
+- Comment database model
+- Primary and foreign key definitions
+- Automatic table creation
+
+### Affected Files
+
+- app/__init__.py
+- app/models.py
+
+### Independent Human Verification
+
+- Executed the Flask application locally.
+- Confirmed securedesk.db was created.
+- Inspected database tables using SQLite.
+- Confirmed the existence of users, tickets and comments.
+- Inspected the users table schema.
+- Confirmed primary key and unique constraints
+  were defined in the schema.
+
+### Limitations
+
+Authentication and ticket management are not yet
+implemented. Runtime security enforcement has not
+been independently verified.
+
+### Associated Git Commit
+
 Pending.
