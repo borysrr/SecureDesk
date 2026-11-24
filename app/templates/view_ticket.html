@@ -33,9 +33,71 @@
 
     <h2>Description</h2>
 
-    <p class="ticket-description">{{ ticket.description }}</p>
+    
+<section class="comments-section">
 
-    <hr>
+    <h2>Ticket Conversation</h2>
+
+    {% if comments %}
+
+        {% for comment, author in comments %}
+
+            <div class="comment-card">
+
+                <div class="comment-header">
+
+                    <strong>{{ author }}</strong>
+
+                    <span>
+                        {{ comment.created_at.strftime(
+                            '%d %b %Y, %H:%M'
+                        ) }} UTC
+                    </span>
+
+                </div>
+
+                <p class="comment-content">
+                    {{ comment.content }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No comments have been added yet.</p>
+
+    {% endif %}
+
+    <form method="POST"
+          class="comment-form"
+          action="{{ url_for('main.add_comment',
+                             ticket_id=ticket.id) }}">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label for="content">Add a Comment</label>
+
+        <textarea id="content"
+                  name="content"
+                  rows="4"
+                  maxlength="2000"
+                  placeholder="Write your comment..."
+                  required></textarea>
+
+        <button type="submit" class="action-btn">
+            Post Comment
+        </button>
+
+    </form>
+
+</section>
+
+<hr>
+
 
     <div class="ticket-actions">
 

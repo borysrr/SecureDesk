@@ -321,3 +321,63 @@ Formal security verification remains pending.
 ### Associated Git Commit
 
 bc3ba8c
+
+
+
+---------
+
+
+
+
+---
+
+## AI-006: Ticket Comment Implementation
+
+Date: 24 November 2026
+AI Tool: ChatGPT
+Model: GPT-6.2
+Development Stage: v0 - Baseline
+Responsible Member: [Your name]
+
+### Purpose
+
+Implement communication within support tickets.
+
+### Representative Prompt
+
+Continuation of SecureDesk development following
+successful implementation of ticket CRUD operations.
+
+### AI-Generated Output
+
+- Comment submission route
+- Database query retrieving comments and authors
+- Comment input validation
+- Ticket conversation interface
+- Comment form and CSS styling
+- Ticket ownership and author identity checks
+
+### Affected Files
+
+- app/routes.py
+- app/templates/view_ticket.html
+- app/static/css/style.css
+
+### Independent Human Verification
+
+- Submitted three comments through the application.
+- Confirmed comments appeared in the conversation.
+- Observed the correct username and timestamps.
+
+[Add any other tests you personally completed.]
+
+### Limitations
+
+Support agent access and administrator functionality
+have not yet been implemented.
+
+Formal security verification remains pending.
+
+### Associated Git Commit
+
+Pending.

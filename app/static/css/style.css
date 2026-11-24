@@ -363,3 +363,69 @@ footer {
 .ticket-link:hover {
     text-decoration: underline;
 }
+
+
+/* Ticket conversation */
+
+.comments-section {
+    margin: 30px 0;
+}
+
+.comment-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.comment-header strong {
+    color: #2563eb;
+}
+
+.comment-header span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.comment-content {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.comment-form {
+    margin-top: 25px;
+}
+
+.comment-form label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.comment-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+}
+
+.comment-form button {
+    border: none;
+    cursor: pointer;
+    margin-top: 12px;
+    font-size: 14px;
+}

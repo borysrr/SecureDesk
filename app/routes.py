@@ -200,16 +200,26 @@ def get_owned_ticket(ticket_id):
 
 
 # View ticket details
+
 @main.route("/tickets/<int:ticket_id>")
 @login_required
 def view_ticket(ticket_id):
 
     ticket = get_owned_ticket(ticket_id)
 
+    comments = db.session.execute(
+        db.select(Comment, User.username)
+        .join(User, Comment.user_id == User.id)
+        .where(Comment.ticket_id == ticket.id)
+        .order_by(Comment.created_at.asc(), Comment.id.asc())
+    ).all()
+
     return render_template(
         "view_ticket.html",
-        ticket=ticket
+        ticket=ticket,
+        comments=comments
     )
+
 
 
 # Edit a support ticket
@@ -292,3 +302,38 @@ def delete_ticket(ticket_id):
 
     return redirect(url_for("main.dashboard"))
 
+
+# Add a comment to a support ticket
+@main.route(
+    "/tickets/<int:ticket_id>/comments",
+    methods=["POST"]
+)
+@login_required
+def add_comment(ticket_id):
+
+    ticket = get_owned_ticket(ticket_id)
+
+    content = request.form.get("content", "").strip()
+
+    if not content or len(content) > 2000:
+
+        flash("Comment must contain 1 to 2000 characters.")
+
+        return redirect(
+            url_for("main.view_ticket", ticket_id=ticket.id)
+        )
+
+    comment = Comment(
+        ticket_id=ticket.id,
+        user_id=current_user.id,
+        content=content
+    )
+
+    db.session.add(comment)
+    db.session.commit()
+
+    flash("Comment added successfully.")
+
+    return redirect(
+        url_for("main.view_ticket", ticket_id=ticket.id)
+    )
