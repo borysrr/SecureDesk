@@ -37,7 +37,59 @@
 
     <hr>
 
-    {% if current_user.role == "agent" %}
+
+{% if current_user.role == "admin" %}
+
+    <section class="status-section">
+
+        <h2>Assign Support Agent</h2>
+
+        <form method="POST"
+              action="{{ url_for(
+                  'main.assign_ticket',
+                  ticket_id=ticket.id
+              ) }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <select name="agent_id"
+                    aria-label="Assigned support agent">
+
+                <option value="">
+                    Unassigned
+                </option>
+
+                {% for agent in agents %}
+
+                    <option value="{{ agent.id }}"
+                        {% if ticket.assigned_to == agent.id %}
+                            selected
+                        {% endif %}>
+
+                        {{ agent.username }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit" class="action-btn">
+                Save Assignment
+            </button>
+
+        </form>
+
+    </section>
+
+    <hr>
+
+{% endif %}
+
+
+    {% if current_user.role in ["agent", "admin"] %}
 
         <section class="status-section">
 

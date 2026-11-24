@@ -462,3 +462,52 @@ footer {
     min-height: auto;
     overflow-wrap: anywhere;
 }
+
+
+/* Administrator interface */
+
+.role-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.role-employee {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.role-agent {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.role-admin {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.role-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.role-form select {
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: white;
+    font-size: 14px;
+}
+
+.role-form button {
+    border: none;
+    cursor: pointer;
+    padding: 9px 14px;
+    font-size: 13px;
+}

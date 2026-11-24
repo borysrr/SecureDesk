@@ -1,0 +1,210 @@
+
+{% extends "base.html" %}
+
+{% block title %}Administration - SecureDesk{% endblock %}
+
+{% block content %}
+
+<h1>Administration Dashboard</h1>
+
+<p>Welcome, {{ current_user.username }}.
+   Manage users and support tickets.</p>
+
+<section class="features">
+
+    <div class="card">
+        <h2>Total Users</h2>
+        <p class="ticket-count">{{ users|length }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Total Tickets</h2>
+        <p class="ticket-count">{{ tickets|length }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Support Agents</h2>
+        <p class="ticket-count">
+            {{ users|selectattr("role", "equalto", "agent")
+                    |list|length }}
+        </p>
+    </div>
+
+</section>
+
+<section class="ticket-section">
+
+    <h2>All Support Tickets</h2>
+
+    {% if tickets %}
+
+    <div class="table-wrapper">
+
+        <table class="ticket-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Employee</th>
+                    <th>Assigned Agent</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for ticket in tickets %}
+
+                <tr>
+
+                    <td>#{{ ticket.id }}</td>
+
+                    <td>
+                        <a class="ticket-link"
+                           href="{{ url_for(
+                               'main.view_ticket',
+                               ticket_id=ticket.id
+                           ) }}">
+                            {{ ticket.title }}
+                        </a>
+                    </td>
+
+                    <td>
+                        {{ user_names.get(
+                            ticket.created_by, "Unknown"
+                        ) }}
+                    </td>
+
+                    <td>
+                        {{ user_names.get(
+                            ticket.assigned_to, "Unassigned"
+                        ) }}
+                    </td>
+
+                    <td>
+                        <span class="priority priority-{{ ticket.priority|lower }}">
+                            {{ ticket.priority }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="ticket-status">
+                            {{ ticket.status }}
+                        </span>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+        <div class="card">
+            <p>No support tickets found.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+<section class="ticket-section">
+
+    <h2>User Management</h2>
+
+    <div class="table-wrapper">
+
+        <table class="ticket-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Manage Role</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for user in users %}
+
+                <tr>
+
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email }}</td>
+
+                    <td>
+                        <span class="role-badge role-{{ user.role }}">
+                            {{ user.role }}
+                        </span>
+                    </td>
+
+                    <td>
+
+                        {% if user.role in ["employee", "agent"] %}
+
+                            <form method="POST"
+                                  class="role-form"
+                                  action="{{ url_for(
+                                      'main.update_user_role',
+                                      user_id=user.id
+                                  ) }}">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <select name="role"
+                                        aria-label="Role for {{ user.username }}">
+
+                                    {% for role in ["employee", "agent"] %}
+
+                                        <option value="{{ role }}"
+                                            {% if user.role == role %}
+                                                selected
+                                            {% endif %}>
+                                            {{ role }}
+                                        </option>
+
+                                    {% endfor %}
+
+                                </select>
+
+                                <button type="submit"
+                                        class="action-btn">
+                                    Save
+                                </button>
+
+                            </form>
+
+                        {% else %}
+
+                            Protected account
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

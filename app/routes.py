@@ -128,6 +128,10 @@ def dashboard():
             .order_by(Ticket.created_at.desc())
         ).scalars().all()
 
+    elif current_user.role == "admin":
+
+        return redirect(url_for("main.admin_dashboard"))
+
     else:
         abort(403)
 
@@ -214,6 +218,8 @@ def get_owned_ticket(ticket_id):
 
 
 # Check whether a user can access a ticket
+
+# Check whether a user can access a ticket
 def get_accessible_ticket(ticket_id):
 
     ticket = db.get_or_404(Ticket, ticket_id)
@@ -225,6 +231,9 @@ def get_accessible_ticket(ticket_id):
     elif current_user.role == "agent":
         if ticket.assigned_to == current_user.id:
             return ticket
+
+    elif current_user.role == "admin":
+        return ticket
 
     abort(403)
 
@@ -245,10 +254,21 @@ def view_ticket(ticket_id):
         .order_by(Comment.created_at.asc(), Comment.id.asc())
     ).all()
 
+    agents = []
+
+    if current_user.role == "admin":
+
+        agents = db.session.execute(
+            db.select(User)
+            .filter_by(role="agent")
+            .order_by(User.username)
+        ).scalars().all()
+
     return render_template(
         "view_ticket.html",
         ticket=ticket,
-        comments=comments
+        comments=comments,
+        agents=agents
     )
 
 
@@ -378,7 +398,7 @@ def add_comment(ticket_id):
 @login_required
 def update_status(ticket_id):
 
-    if current_user.role != "agent":
+    if current_user.role not in ["agent", "admin"]:
         abort(403)
 
     ticket = get_accessible_ticket(ticket_id)
@@ -410,3 +430,163 @@ def update_status(ticket_id):
                 ticket_id=ticket.id)
     )
 
+
+# Administrator permission check
+def require_admin():
+
+    if current_user.role != "admin":
+        abort(403)
+
+
+# Administrator dashboard
+@main.route("/admin")
+@login_required
+def admin_dashboard():
+
+    require_admin()
+
+    tickets = db.session.execute(
+        db.select(Ticket)
+        .order_by(Ticket.created_at.desc())
+    ).scalars().all()
+
+    users = db.session.execute(
+        db.select(User)
+        .order_by(User.username)
+    ).scalars().all()
+
+    user_names = {
+        user.id: user.username for user in users
+    }
+
+    return render_template(
+        "admin_dashboard.html",
+        tickets=tickets,
+        users=users,
+        user_names=user_names
+    )
+
+
+# Assign or unassign a support ticket
+@main.route(
+    "/admin/tickets/<int:ticket_id>/assign",
+    methods=["POST"]
+)
+@login_required
+def assign_ticket(ticket_id):
+
+    require_admin()
+
+    ticket = db.get_or_404(Ticket, ticket_id)
+
+    agent_id = request.form.get("agent_id", "")
+
+    if agent_id == "":
+
+        ticket.assigned_to = None
+
+    else:
+
+        try:
+            agent_id = int(agent_id)
+
+        except ValueError:
+            abort(400)
+
+        if not 0 < agent_id <= 2**63 - 1:
+            abort(400)
+
+        agent = db.session.get(User, agent_id)
+
+        if not agent or agent.role != "agent":
+            flash("Select a valid support agent.")
+
+            return redirect(
+                url_for("main.view_ticket",
+                        ticket_id=ticket.id)
+            )
+
+        ticket.assigned_to = agent.id
+
+    db.session.commit()
+
+    flash("Ticket assignment updated successfully.")
+
+    return redirect(
+        url_for("main.view_ticket",
+                ticket_id=ticket.id)
+    )
+
+
+# Manage employee and agent roles
+@main.route(
+    "/admin/users/<int:user_id>/role",
+    methods=["POST"]
+)
+@login_required
+def update_user_role(user_id):
+
+    require_admin()
+
+    user = db.get_or_404(User, user_id)
+
+    new_role = request.form.get("role", "")
+
+    if user.role not in ["employee", "agent"]:
+        abort(403)
+
+    if new_role not in ["employee", "agent"]:
+        abort(400)
+
+    if user.role == new_role:
+
+        flash("User role is unchanged.")
+
+        return redirect(
+            url_for("main.admin_dashboard")
+        )
+
+    if new_role == "agent":
+
+        owned_ticket = db.session.execute(
+            db.select(Ticket.id)
+            .where(Ticket.created_by == user.id)
+            .limit(1)
+        ).scalar_one_or_none()
+
+        if owned_ticket is not None:
+
+            flash(
+                "Cannot promote a user who owns tickets."
+            )
+
+            return redirect(
+                url_for("main.admin_dashboard")
+            )
+
+    if new_role == "employee":
+
+        assigned_ticket = db.session.execute(
+            db.select(Ticket.id)
+            .where(Ticket.assigned_to == user.id)
+            .limit(1)
+        ).scalar_one_or_none()
+
+        if assigned_ticket is not None:
+
+            flash(
+                "Unassign the user's tickets before "
+                "changing their role."
+            )
+
+            return redirect(
+                url_for("main.admin_dashboard")
+            )
+
+    user.role = new_role
+
+    db.session.commit()
+
+    flash("User role updated successfully.")
+
+    return redirect(url_for("main.admin_dashboard"))
