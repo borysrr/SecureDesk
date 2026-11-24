@@ -18,11 +18,6 @@ Responsible Member: [Your name]
 Generate the initial project structure and
 functional Flask homepage for SecureDesk.
 
-### Representative Prompt
-
-"Okay thats done. We will go with this idea.
-Now help us create it first. Step by step."
-
 ### AI-Generated Output
 
 - Flask application factory
@@ -91,11 +86,6 @@ Responsible Member: [Your name]
 Implement persistent SQLite storage using Flask-SQLAlchemy
 for the SecureDesk application.
 
-### Representative Prompt
-
-Continuation of the request to develop SecureDesk
-from scratch, step by step.
-
 ### AI-Generated Output
 
 - SQLite database configuration
@@ -151,12 +141,6 @@ Responsible Member: [Your name]
 
 Implement user registration, authentication,
 logout, session handling and an employee dashboard.
-
-### Representative Prompt
-
-Continuation of the step-by-step development
-of the SecureDesk application, focusing on
-registration and authentication.
 
 ### AI-Generated Output
 
@@ -221,11 +205,6 @@ Responsible Member: [Your name]
 Implement support ticket creation and display
 tickets on the authenticated employee dashboard.
 
-### Representative Prompt
-
-Continuation of the SecureDesk development,
-focusing on ticket creation and management.
-
 ### AI-Generated Output
 
 - Ticket creation route
@@ -281,11 +260,6 @@ Responsible Member: [Your name]
 
 Implement ticket viewing, editing and deletion
 to complete the ticket CRUD functionality.
-
-### Representative Prompt
-
-Continuation of SecureDesk development following
-successful implementation of ticket creation.
 
 ### AI-Generated Output
 
@@ -343,11 +317,6 @@ Responsible Member: [Your name]
 
 Implement communication within support tickets.
 
-### Representative Prompt
-
-Continuation of SecureDesk development following
-successful implementation of ticket CRUD operations.
-
 ### AI-Generated Output
 
 - Comment submission route
@@ -404,11 +373,6 @@ Responsible Member: [Your name]
 Implement support agent functionality and
 role-based ticket access within SecureDesk.
 
-### Representative Prompt
-
-Continuation of SecureDesk development following
-successful implementation of ticket comments.
-
 ### AI-Generated Output
 
 - Role-specific dashboard queries
@@ -462,12 +426,6 @@ Responsible Member: [Your name]
 
 Implement administrator functionality to complete
 the three-role SecureDesk application.
-
-### Representative Prompt
-
-Continuation of SecureDesk development following
-successful implementation of support agent
-functionality.
 
 ### AI-Generated Output
 
@@ -551,3 +509,53 @@ security verification remain pending.
 ### Associated Git Commit
 
 4fee2ce
+
+
+-------
+
+
+---
+
+## AI-010: Security Requirements Definition
+
+Date: 24 November 2026
+AI Tool: ChatGPT
+Model: GPT-6.2
+Development Stage: Requirements and Design
+Responsible Member: [Your name]
+
+### Purpose
+
+Define measurable security requirements for
+the transition from v0 to v1.
+
+### AI-Generated Output
+
+- Six proposed security user stories
+- Associated security threats
+- Measurable acceptance criteria
+- Proposed group responsibilities
+- Role permission matrix
+- Security verification objectives
+
+### Affected Files
+
+- docs/SECURITY_REQUIREMENTS.md
+
+### Independent Human Verification
+
+Pending group review.
+
+Record the requirements reviewed, changes
+made and agreed responsibilities here.
+
+### Limitations
+
+The proposed requirements describe intended
+security behaviour. They do not establish
+that any security control has been implemented
+or independently verified.
+
+### Associated Git Commit
+
+Pending.
