@@ -258,3 +258,66 @@ Formal security verification remains pending.
 ### Associated Git Commit
 
 22d8899
+
+
+
+-------
+
+
+
+
+
+---
+
+## AI-005: Ticket CRUD Implementation
+
+Date: 24 November 2026
+AI Tool: ChatGPT
+Model: GPT-6.2
+Development Stage: v0 - Baseline
+Responsible Member: [Your name]
+
+### Purpose
+
+Implement ticket viewing, editing and deletion
+to complete the ticket CRUD functionality.
+
+### Representative Prompt
+
+Continuation of SecureDesk development following
+successful implementation of ticket creation.
+
+### AI-Generated Output
+
+- Ticket ownership helper function
+- Ticket viewing route
+- Ticket editing route
+- Ticket deletion route
+- Server-side ownership checks
+- Ticket details and editing templates
+- Dashboard ticket links
+- CSS styling
+
+### Affected Files
+
+- app/routes.py
+- app/templates/dashboard.html
+- app/templates/view_ticket.html
+- app/templates/edit_ticket.html
+- app/static/css/style.css
+
+### Independent Human Verification
+
+[Insert actual results of viewing, editing,
+deletion, ownership and database tests.]
+
+### Limitations
+
+Support agent access, administrator functionality
+and ticket communication are not yet implemented.
+
+Formal security verification remains pending.
+
+### Associated Git Commit
+
+bc3ba8c
