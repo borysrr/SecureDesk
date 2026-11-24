@@ -200,3 +200,61 @@ Dedicated security verification remains pending.
 ### Associated Git Commit
 
 25c0bd2
+
+
+--------------
+
+
+
+---
+
+## AI-004: Ticket Creation Implementation
+
+Date: 24 November 2026
+AI Tool: ChatGPT
+Model: GPT-6.2
+Development Stage: v0 - Baseline
+Responsible Member: [Your name]
+
+### Purpose
+
+Implement support ticket creation and display
+tickets on the authenticated employee dashboard.
+
+### Representative Prompt
+
+Continuation of the SecureDesk development,
+focusing on ticket creation and management.
+
+### AI-Generated Output
+
+- Ticket creation route
+- Employee-specific ticket database query
+- Ticket input validation
+- Ticket creation form
+- Updated dashboard
+- Ticket table and priority styling
+
+### Affected Files
+
+- app/routes.py
+- app/templates/create_ticket.html
+- app/templates/dashboard.html
+- app/static/css/style.css
+
+### Independent Human Verification
+
+[Record actual ticket creation, dashboard,
+database persistence and ownership test results.]
+
+### Limitations
+
+Ticket viewing, editing, deletion, comments
+and support agent functionality are not yet
+implemented at this milestone.
+
+Formal security verification remains pending.
+
+### Associated Git Commit
+
+22d8899
