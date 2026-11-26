@@ -1,5 +1,6 @@
 
 import os
+from datetime import timedelta
 
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
@@ -31,6 +32,28 @@ def create_app():
 
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
+
+    # SEC-02: Secure session configuration
+
+    app.config["SESSION_IDLE_SECONDS"] = 15 * 60
+
+    app.config["SESSION_ABSOLUTE_SECONDS"] = 8 * 60 * 60
+
+    app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(
+        hours=8
+    )
+
+    app.config["SESSION_REFRESH_EACH_REQUEST"] = False
+
+    app.config["SESSION_COOKIE_HTTPONLY"] = True
+
+    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+
+    app.config["SESSION_COOKIE_SECURE"] = (
+        os.environ.get("SECUREDESK_HTTPS") == "1"
+    )
+
+
     # Initialise extensions
     db.init_app(app)
     login_manager.init_app(app)
@@ -45,6 +68,10 @@ def create_app():
     def load_user(user_id):
         return db.session.get(User, int(user_id))
 
+    from app.session_security import validate_secure_session
+
+    app.before_request(validate_secure_session)
+    
     # Register routes
     from app.routes import main
     app.register_blueprint(main)

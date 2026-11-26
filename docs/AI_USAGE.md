@@ -692,3 +692,145 @@ verified during this activity.
 
 530159b
 
+--------
+
+
+
+
+
+---
+
+## AI-014: Login Rate Limiting Implementation
+
+Date: 26 November 2026
+AI Tool: ChatGPT
+Model: GPT-6.2
+Development Stage: v1 - Security Implementation
+
+### Purpose
+
+Implement SEC-01 to protect SecureDesk
+against repeated password-guessing attempts.
+
+### AI-Generated Output
+
+- Account-based login rate limiting
+- Source-IP-based login rate limiting
+- Persistent failed login attempt tracking
+- Temporary authentication restrictions
+- Automatic restriction expiration
+- Expired record cleanup
+- Dummy password hashing
+- Generic authentication error handling
+- HTTP 429 responses
+- Preliminary testing instructions
+- AI security claim CL-01
+
+### Affected Files
+
+- app/login_security.py
+- app/routes.py
+- docs/SECURITY_CLAIMS.md
+
+### Database Changes
+
+Two additional database tables:
+
+- login_attempts
+- login_restrictions
+
+### Independent Human Verification
+
+[Record the actual checks performed,
+tester name and observed results.]
+
+### Limitations
+
+Formal independent security verification
+remains pending.
+
+Account lockout abuse, shared IP addresses,
+authentication timing differences and
+concurrent database performance require
+further consideration.
+
+### Associated Git Commit
+
+3b55fba
+
+
+------
+
+
+
+---
+
+## AI-015: Secure Session Management Implementation
+
+Date: 26 November 2026
+AI Tool: ChatGPT
+Model: GPT-6.2
+Development Stage: v1 - Security Implementation
+
+### Purpose
+
+Implement SEC-02 to strengthen authenticated
+session handling and reduce session replay risks.
+
+### AI-Generated Output
+
+- Persistent server-side session model
+- Cryptographically random session identifiers
+- Session identifier hashing
+- Session creation and rotation
+- Server-side session validation
+- Inactivity expiration
+- Absolute session expiration
+- Logout revocation
+- Explicit cookie security configuration
+- Flask request validation integration
+- Login and logout route modifications
+- Preliminary testing instructions
+- AI security claim CL-02
+
+### Affected Files
+
+- app/session_security.py
+- app/__init__.py
+- app/routes.py
+- docs/SECURITY_CLAIMS.md
+
+### Database Changes
+
+New database table:
+
+server_sessions
+
+### Independent Human Verification
+
+[Record actual tests performed, tester
+name and observed results.]
+
+Where shortened session timeouts were used,
+record their exact configuration.
+
+### Limitations
+
+Formal session replay verification and
+automated security analysis remain pending.
+
+Local HTTP hosting does not provide
+encrypted transport.
+
+Concurrent requests, session record retention
+and database performance require further
+consideration.
+
+### Associated Git Commit
+
+d04d063
+
+------
+
+
+

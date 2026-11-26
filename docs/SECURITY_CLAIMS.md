@@ -57,3 +57,286 @@ Evidence references:
 Verdict:
 
 Limitations:
+
+
+----
+
+
+---
+
+## CL-01: Login Rate Limiting
+
+Security Requirement: SEC-01
+
+Responsible Member:
+
+### AI-Generated Security Claim
+
+The implementation provides persistent
+account-based and source-IP-based login
+rate limiting.
+
+Five unsuccessful login attempts against
+an account within 15 minutes trigger a
+temporary authentication restriction.
+
+Twenty unsuccessful attempts from one
+source IP address within 15 minutes
+trigger a source-based restriction.
+
+Active restrictions prevent authentication
+even when valid credentials are submitted.
+
+Restrictions expire automatically after
+15 minutes.
+
+Failed attempts and restrictions are stored
+in SQLite and are designed to persist
+across application restarts.
+
+Generic authentication errors and dummy
+password hashing reduce obvious account
+enumeration differences.
+
+### Affected Files
+
+- app/login_security.py
+- app/routes.py
+
+### Preliminary Implementation Testing
+
+[Record actual observed test results.]
+
+### Verification Tests
+
+T-01 to T-06.
+
+### Implementation Commit
+
+3b55fba
+
+### Verification Verdict
+
+Not assessed - formal verification pending.
+
+### Limitations
+
+Account restrictions may be deliberately
+triggered against legitimate users.
+
+Users sharing an IP address may affect
+one another.
+
+SQLite write transactions during password
+verification may affect concurrent
+authentication performance.
+
+Dummy password hashing does not guarantee
+complete resistance to account enumeration.
+
+Rate limiting is not a complete defence
+against distributed denial-of-service attacks.
+
+
+---
+
+
+
+
+---
+
+## CL-02: Secure Session Management
+
+Security Requirement: SEC-02
+
+Responsible Member:
+
+
+### AI-Generated Security Claim
+
+The implementation introduces persistent
+server-side session records to strengthen
+the existing Flask authentication mechanism.
+
+A cryptographically random 256-bit session
+identifier is generated after successful login.
+
+Only the SHA-256 hash of the session identifier
+is stored in the server-side database.
+
+Authenticated application requests are validated
+against the corresponding server-side session.
+
+Sessions expire after 15 minutes of inactivity
+or an absolute lifetime of eight hours.
+
+Logout revokes the corresponding server-side
+session record.
+
+Previously revoked or expired session cookies
+are designed to be rejected.
+
+Session cookies explicitly use HttpOnly and
+SameSite=Lax attributes.
+
+The Secure attribute is configurable for
+HTTPS deployments.
+
+### Affected Files
+
+- app/session_security.py
+- app/__init__.py
+- app/routes.py
+
+### Database Changes
+
+New table: server_sessions
+
+### Preliminary Implementation Testing
+
+[Record actual login, logout, session record,
+cookie attribute and expiration test results.]
+
+Shortened timeout configuration, if used:
+
+- Inactivity timeout: 10 seconds
+- Absolute lifetime: 30 seconds
+
+Normal configuration:
+
+- Inactivity timeout: 15 minutes
+- Absolute lifetime: 8 hours
+
+### Verification Tests
+
+T-07 to T-11.
+
+### Implementation Commit
+
+d04d063
+
+### Verification Verdict
+
+Not assessed - formal verification pending.
+
+### Limitations
+
+A stolen active session may remain usable
+until expiration or revocation.
+
+Server-side validation introduces additional
+database operations.
+
+Expired session records require an appropriate
+retention and cleanup policy.
+
+The local HTTP environment does not provide
+encrypted transport.
+
+Shortened timeout tests do not constitute
+real-time testing of the full timeout periods.
+
+Formal session replay testing remains pending.
+
+
+
+
+------
+
+## CL-03: Centralised Role-Based Access Control
+
+Security Requirement: SEC-03
+
+Responsible Member:
+
+### AI-Generated Security Claim
+
+The proposed implementation centralises role
+permissions using a reusable permission
+decorator and a deny-by-default policy.
+
+Protected routes reject authenticated users
+who do not possess the required permission.
+
+Unknown roles and unrecognised permissions
+are denied.
+
+### Affected Files
+
+- app/authorization.py
+- app/routes.py
+
+### Verification Tests
+
+T-12 to T-16.
+
+### Implementation Commit
+
+2ab1593
+
+### Verification Verdict
+
+Not assessed.
+
+### Limitations
+
+The effectiveness of the permission mechanism
+depends on correct integration into protected
+routes.
+
+Formal independent verification is required.
+
+---
+
+## CL-04: Object-Level Authorisation
+
+Security Requirement: SEC-04
+
+Responsible Member:
+
+### AI-Generated Security Claim
+
+The proposed implementation restricts ticket
+database queries according to the current
+user's role, ownership and assignment.
+
+Ticket operations enforce action-specific
+permissions before retrieving protected
+ticket records.
+
+Inaccessible and nonexistent tickets return
+HTTP 404 where the operation itself is
+permitted.
+
+Subsequent requests evaluate current
+role and assignment information.
+
+### Affected Files
+
+- app/authorization.py
+- app/routes.py
+
+### Verification Tests
+
+T-17 to T-23.
+
+### Implementation Commit
+
+2ab1593
+
+### Verification Verdict
+
+Not assessed.
+
+### Limitations
+
+Formal verification must assess direct
+HTTP requests, database state, reassignment
+and role changes.
+
+The implementation does not establish
+atomic authorisation across concurrent
+requests and permission changes.
+
+No claim of complete vulnerability
+elimination is made.
