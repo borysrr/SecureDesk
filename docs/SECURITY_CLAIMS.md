@@ -465,3 +465,103 @@ The dashboard displays the latest 200 records.
 
 Audit logging introduces additional database
 storage and processing requirements.
+
+
+----
+
+
+
+---
+
+## CL-06: Content Security Policy and XSS Defence
+
+Security Requirement: SEC-06
+
+Responsible Member:
+
+### AI-Generated Security Claim
+
+SecureDesk implements an enforced Content
+Security Policy to restrict browser-side
+execution of unapproved content.
+
+Scripts and stylesheets are restricted
+to same-origin resources.
+
+Inline JavaScript event handlers are blocked.
+
+The policy does not permit unsafe-inline
+or unsafe-eval.
+
+Existing inline event handlers have been
+replaced with external JavaScript.
+
+Jinja automatic HTML escaping is retained
+to protect the rendering of untrusted
+ticket titles, descriptions and comments.
+
+The frame-ancestors directive and
+X-Frame-Options header provide protection
+against clickjacking.
+
+X-Content-Type-Options prevents MIME-type
+sniffing.
+
+Additional Referrer-Policy and
+Permissions-Policy headers restrict
+unnecessary information disclosure
+and browser capabilities.
+
+### Affected Files
+
+- app/browser_security.py
+- app/__init__.py
+- app/static/js/security.js
+- app/templates/base.html
+- app/templates/view_ticket.html
+
+### Preliminary Implementation Testing
+
+[Record actual tests performed, tester
+name, observed results and evidence.]
+
+Testing includes:
+
+- Security response header inspection
+- Stored XSS input in ticket titles
+- Stored XSS input in descriptions
+- Stored XSS input in comments
+- Inline script blocking
+- Inline event handler blocking
+- External JavaScript functionality
+- Ticket deletion confirmation
+- Existing application functionality
+
+### Verification Tests
+
+T-31 to T-36.
+
+### Implementation Commit
+
+Pending.
+
+### Verification Verdict
+
+Not assessed - formal verification pending.
+
+### Limitations
+
+Content Security Policy is a defence-in-depth
+mechanism and does not eliminate every
+possible XSS vulnerability.
+
+Same-origin scripts remain trusted.
+
+Incorrect future template modifications
+could introduce unsafe output rendering.
+
+Local HTTP hosting does not provide
+encrypted transport.
+
+Formal independent verification and
+automated security analysis remain pending.

@@ -895,6 +895,7 @@ d04d063
 Date: 26 November 2026
 AI Tool: ChatGPT
 Model: GPT-6.2
+Development Stage: v1 - Security Implementation
 
 ### Purpose
 
@@ -958,3 +959,72 @@ require further consideration.
 ### Associated Git Commit
 
 d27b9e5
+
+
+------
+
+
+
+---
+
+## AI-017: Content Security Policy and XSS Defence
+
+Date: 26 November 2026
+AI Tool: ChatGPT
+Model: GPT-6.2
+Development Stage: v1 - Security Implementation
+
+
+### Purpose
+
+Implement SEC-06 to strengthen browser-side
+security and reduce cross-site scripting
+and clickjacking risks.
+
+### AI-Generated Output
+
+- Browser security Python module
+- Enforced Content Security Policy
+- Same-origin resource restrictions
+- Inline script restrictions
+- Inline event handler restrictions
+- Clickjacking protection
+- MIME-type sniffing protection
+- Referrer-Policy configuration
+- Permissions-Policy configuration
+- External JavaScript event handling
+- Template security modifications
+- XSS testing instructions
+- CSP enforcement testing instructions
+- Functional regression testing instructions
+- AI security claim CL-06
+
+### Affected Files
+
+- app/browser_security.py
+- app/__init__.py
+- app/static/js/security.js
+- app/templates/base.html
+- app/templates/view_ticket.html
+- docs/SECURITY_CLAIMS.md
+
+### Independent Human Verification
+
+[Record actual checks performed, tester
+name, observed results and evidence.]
+
+### Limitations
+
+CSP does not replace secure output rendering.
+
+Same-origin JavaScript remains trusted.
+
+Formal independent security verification
+and automated security analysis remain pending.
+
+The application currently operates within
+a local HTTP testing environment.
+
+### Associated Git Commit
+
+Pending.

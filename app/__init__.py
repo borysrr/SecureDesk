@@ -79,6 +79,14 @@ def create_app():
 
     app.after_request(audit_denied_response)
 
+        # SEC-06: Browser security headers
+
+    from app.browser_security import (
+        apply_security_headers
+    )
+
+    app.after_request(apply_security_headers)
+
     login_manager.unauthorized_handler(
         audit_unauthenticated
     )
