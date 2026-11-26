@@ -62,6 +62,7 @@ Limitations:
 ----
 
 
+<<<<<<< HEAD
 ---
 
 ## CL-01: Login Rate Limiting
@@ -243,11 +244,20 @@ Formal session replay testing remains pending.
 
 ------
 
+=======
+
+---
+
+>>>>>>> feature/authorization
 ## CL-03: Centralised Role-Based Access Control
 
 Security Requirement: SEC-03
 
+<<<<<<< HEAD
 Responsible Member:
+=======
+Responsible Member: Borys
+>>>>>>> feature/authorization
 
 ### AI-Generated Security Claim
 
@@ -292,7 +302,11 @@ Formal independent verification is required.
 
 Security Requirement: SEC-04
 
+<<<<<<< HEAD
 Responsible Member:
+=======
+Responsible Member: Borys
+>>>>>>> feature/authorization
 
 ### AI-Generated Security Claim
 
