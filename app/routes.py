@@ -1,4 +1,9 @@
 
+from app.audit_security import (
+    AuditEvent,
+    record_audit
+)
+
 from app.login_security import authenticate_with_limits
 
 from app.session_security import (
@@ -124,6 +129,13 @@ def login():
 
         if result == "restricted":
 
+            record_audit(
+                "login",
+                "restricted"
+            )
+
+            db.session.commit()
+
             flash(
                 "Too many login attempts. "
                 "Please try again later."
@@ -148,6 +160,13 @@ def login():
                     return redirect(
                         url_for("main.dashboard")
                     )
+
+        record_audit(
+            "login",
+            "failed"
+        )
+
+        db.session.commit()
 
         flash("Invalid email or password.")
 
@@ -361,6 +380,14 @@ def delete_ticket(ticket_id):
         )
     )
 
+    record_audit(
+        "ticket_deleted",
+        "success",
+        actor_id=current_user.id,
+        resource_type="ticket",
+        resource_id=ticket.id
+    )
+
     db.session.delete(ticket)
     db.session.commit()
 
@@ -518,6 +545,20 @@ def assign_ticket(ticket_id):
 
         ticket.assigned_to = agent.id
 
+        record_audit(
+        "ticket_assignment",
+        "success",
+        actor_id=current_user.id,
+        resource_type="ticket",
+        resource_id=ticket.id,
+        related_user_id=ticket.assigned_to,
+        detail=(
+            "assigned"
+            if ticket.assigned_to is not None
+            else "unassigned"
+        )
+    )
+
     db.session.commit()
 
     flash("Ticket assignment updated successfully.")
@@ -595,10 +636,43 @@ def update_user_role(user_id):
                 url_for("main.admin_dashboard")
             )
 
+    old_role = user.role
+
     user.role = new_role
+
+    if old_role != new_role:
+
+        record_audit(
+            "role_change",
+            "success",
+            actor_id=current_user.id,
+            resource_type="user",
+            resource_id=user.id,
+            detail=f"{old_role}_to_{new_role}"
+        )
 
     db.session.commit()
 
     flash("User role updated successfully.")
 
     return redirect(url_for("main.admin_dashboard"))
+
+
+# SEC-05: Administrator-only audit dashboard
+
+@main.route("/admin/audit")
+@login_required
+@permission_required("audit.view")
+def audit_dashboard():
+
+    events = db.session.execute(
+        db.select(AuditEvent)
+        .order_by(AuditEvent.id.desc())
+        .limit(200)
+    ).scalars().all()
+
+    return render_template(
+        "audit_dashboard.html",
+        events=events
+    )
+

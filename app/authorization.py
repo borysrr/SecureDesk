@@ -26,7 +26,7 @@ ROLE_PERMISSIONS = {
         "ticket.status",
     }),
 
-    "admin": frozenset({
+        "admin": frozenset({
         "dashboard.view",
         "admin.dashboard",
         "ticket.view",
@@ -34,6 +34,7 @@ ROLE_PERMISSIONS = {
         "ticket.status",
         "ticket.assign",
         "user.manage_roles",
+        "audit.view",
     }),
 }
 

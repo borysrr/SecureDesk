@@ -354,3 +354,114 @@ requests and permission changes.
 
 No claim of complete vulnerability
 elimination is made.
+
+
+-----
+
+
+
+---
+
+## CL-05: Security Audit Logging
+
+Security Requirement: SEC-05
+
+Responsible Member:
+
+### AI-Generated Security Claim
+
+The implementation introduces persistent,
+structured security audit logging within
+SecureDesk.
+
+Security-sensitive events are recorded
+in a dedicated SQLite database table.
+
+Recorded events include:
+
+- Successful authentication
+- Failed authentication
+- Restricted authentication
+- Session revocation
+- Invalid session rejection
+- Unauthorised access attempts
+- User role changes
+- Ticket assignment and unassignment
+- Ticket deletion
+
+Audit records contain timestamps, event types,
+outcomes, actor identifiers and affected
+resource identifiers where available.
+
+Predefined event types, outcomes and details
+reduce the risk of log injection.
+
+Passwords, session tokens, secret keys and
+confidential ticket contents are excluded
+from the audit record structure.
+
+Administrative and ticket modification events
+are committed within the same transaction as
+the corresponding business operation.
+
+The audit dashboard is protected by the
+centralised role-based access control mechanism.
+
+Only administrators have the audit.view
+permission.
+
+No application endpoints are provided for
+editing or deleting audit records.
+
+### Affected Files
+
+- app/audit_security.py
+- app/__init__.py
+- app/routes.py
+- app/session_security.py
+- app/authorization.py
+- app/templates/audit_dashboard.html
+- app/templates/admin_dashboard.html
+- app/static/css/style.css
+
+### Database Changes
+
+New table: audit_events
+
+### Preliminary Implementation Testing
+
+[Record actual tests, observed results,
+tester name and evidence references.]
+
+### Verification Tests
+
+T-24 to T-30.
+
+### Implementation Commit
+
+Pending.
+
+### Verification Verdict
+
+Not assessed - formal verification pending.
+
+### Limitations
+
+Audit records are not cryptographically
+tamper-evident.
+
+Users with direct database access could
+modify or delete records.
+
+Database failures may prevent audit recording.
+
+No automatic retention or archival mechanism
+is currently implemented.
+
+Not every application error or security event
+is covered by the audit mechanism.
+
+The dashboard displays the latest 200 records.
+
+Audit logging introduces additional database
+storage and processing requirements.

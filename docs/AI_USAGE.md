@@ -887,3 +887,74 @@ d04d063
 
 
 
+
+---
+
+## AI-016: Security Audit Logging Implementation
+
+Date: 26 November 2026
+AI Tool: ChatGPT
+Model: GPT-6.2
+
+### Purpose
+
+Implement SEC-05 to provide persistent security
+event recording and administrative accountability
+within SecureDesk.
+
+### AI-Generated Output
+
+- Persistent audit event database model
+- Allowlisted event types and outcomes
+- Structured audit record validation
+- Authentication event logging
+- Session revocation and rejection logging
+- Access denial logging
+- User role change logging
+- Ticket assignment logging
+- Ticket deletion logging
+- Transactional audit recording
+- Administrator-only audit permission
+- Read-only audit dashboard
+- HTML template and CSS styling
+- Preliminary testing instructions
+- AI security claim CL-05
+
+### Affected Files
+
+- app/audit_security.py
+- app/__init__.py
+- app/routes.py
+- app/session_security.py
+- app/authorization.py
+- app/templates/audit_dashboard.html
+- app/templates/admin_dashboard.html
+- app/static/css/style.css
+- docs/SECURITY_CLAIMS.md
+
+### Database Changes
+
+New database table:
+
+audit_events
+
+### Independent Human Verification
+
+[Record actual checks performed, tester
+name, observed results and evidence.]
+
+### Limitations
+
+Formal independent security verification
+and automated security analysis remain pending.
+
+Audit records are not cryptographically
+tamper-evident.
+
+Direct database access, storage exhaustion,
+database failures and record retention
+require further consideration.
+
+### Associated Git Commit
+
+Pending.
