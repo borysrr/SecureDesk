@@ -1028,3 +1028,60 @@ a local HTTP testing environment.
 ### Associated Git Commit
 
 3fb8366
+
+
+-----
+
+
+
+
+---
+
+## AI-018: v1 Architecture Documentation
+
+Date: 26 November 2026
+AI Tool: ChatGPT
+Model: GPT-6.2
+Development Stage: v1 - Final Integration
+
+### Purpose
+
+Update the SecureDesk architecture documentation
+to reflect the six implemented security controls
+before preserving the v1 application.
+
+### AI-Generated Output
+
+- Updated system architecture diagram
+- Updated use case diagram
+- Updated Level 1 Data Flow Diagram
+- Security component descriptions
+- Database evolution documentation
+- Security architecture limitations
+- Version preservation instructions
+
+### Affected Files
+
+- docs/ARCHITECTURE.md
+- docs/diagrams/v1-system-architecture.md
+- docs/diagrams/v1-use-case.md
+- docs/diagrams/v1-dfd-level-1.md
+
+### Human Review
+
+[Record the group member who compared
+the diagrams against the actual source code,
+and any corrections made.]
+
+### Limitations
+
+The diagrams represent logical architecture
+and selected security relationships.
+
+The AI-generated architecture documentation
+does not constitute independent security
+verification.
+
+### Associated Git Commit
+
+b9bd9ea
