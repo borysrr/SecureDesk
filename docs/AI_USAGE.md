@@ -692,3 +692,63 @@ verified during this activity.
 
 530159b
 
+
+-----
+
+
+
+
+
+---
+
+## AI-013: Centralised Authorisation Implementation
+
+Date: 26 November 2026
+AI Tool: ChatGPT
+Model: GPT-6.2
+Development Stage: v1 - Security Implementation
+
+### Purpose
+
+Implement SEC-03 and SEC-04 to strengthen
+role-based and object-level authorisation
+within SecureDesk.
+
+### AI-Generated Output
+
+- Centralised role permission mapping
+- Deny-by-default permission enforcement
+- Reusable permission decorator
+- Permission-scoped database queries
+- Action-specific ticket authorisation
+- Integration into protected routes
+- Consistent object-level denial responses
+- Preliminary functional testing checklist
+- AI security claims CL-03 and CL-04
+
+### Affected Files
+
+- app/authorization.py
+- app/routes.py
+- docs/SECURITY_CLAIMS.md
+
+### Independent Human Verification
+
+[Record actual compilation checks, route
+checks, functional tests and code review.]
+
+### Limitations
+
+Initial functional checks do not constitute
+complete independent security verification.
+
+Formal direct HTTP testing and automated
+security analysis remain pending.
+
+Concurrent authorisation and permission
+changes have not been fully assessed.
+
+### Associated Git Commit
+
+Pending.
+

@@ -1,4 +1,10 @@
 
+from app.authorization import (
+    permission_required,
+    ticket_scope,
+    get_ticket_for_action
+)
+
 from flask import (
     Blueprint, render_template, request,
     redirect, url_for, flash
@@ -110,30 +116,20 @@ def login():
 
 @main.route("/dashboard")
 @login_required
+@permission_required("dashboard.view")
 def dashboard():
 
-    if current_user.role == "employee":
+    if current_user.role == "admin":
 
-        tickets = db.session.execute(
-            db.select(Ticket)
-            .filter_by(created_by=current_user.id)
-            .order_by(Ticket.created_at.desc())
-        ).scalars().all()
+        return redirect(
+            url_for("main.admin_dashboard")
+        )
 
-    elif current_user.role == "agent":
+    query = ticket_scope("ticket.view")
 
-        tickets = db.session.execute(
-            db.select(Ticket)
-            .filter_by(assigned_to=current_user.id)
-            .order_by(Ticket.created_at.desc())
-        ).scalars().all()
-
-    elif current_user.role == "admin":
-
-        return redirect(url_for("main.admin_dashboard"))
-
-    else:
-        abort(403)
+    tickets = db.session.execute(
+        query.order_by(Ticket.created_at.desc())
+    ).scalars().all()
 
     return render_template(
         "dashboard.html",
@@ -156,10 +152,8 @@ def logout():
 # Create a support ticket
 @main.route("/tickets/create", methods=["GET", "POST"])
 @login_required
+@permission_required("ticket.create")
 def create_ticket():
-
-    if current_user.role != "employee":
-        abort(403)
 
     if request.method == "POST":
 
@@ -203,49 +197,16 @@ def create_ticket():
     return render_template("create_ticket.html")
 
 
-# Retrieve an employee's own ticket
-def get_owned_ticket(ticket_id):
-
-    ticket = db.get_or_404(Ticket, ticket_id)
-
-    if current_user.role != "employee":
-        abort(403)
-
-    if ticket.created_by != current_user.id:
-        abort(403)
-
-    return ticket
-
-
-# Check whether a user can access a ticket
-
-# Check whether a user can access a ticket
-def get_accessible_ticket(ticket_id):
-
-    ticket = db.get_or_404(Ticket, ticket_id)
-
-    if current_user.role == "employee":
-        if ticket.created_by == current_user.id:
-            return ticket
-
-    elif current_user.role == "agent":
-        if ticket.assigned_to == current_user.id:
-            return ticket
-
-    elif current_user.role == "admin":
-        return ticket
-
-    abort(403)
-
-
-
 # View ticket details
 
 @main.route("/tickets/<int:ticket_id>")
 @login_required
+@permission_required("ticket.view")
 def view_ticket(ticket_id):
 
-    ticket = get_accessible_ticket(ticket_id)
+    ticket = get_ticket_for_action(
+    ticket_id, "ticket.view"
+    )
 
     comments = db.session.execute(
         db.select(Comment, User.username)
@@ -279,9 +240,12 @@ def view_ticket(ticket_id):
     methods=["GET", "POST"]
 )
 @login_required
+@permission_required("ticket.edit")
 def edit_ticket(ticket_id):
 
-    ticket = get_owned_ticket(ticket_id)
+    ticket = get_ticket_for_action(
+    ticket_id, "ticket.edit"
+    )
 
     if request.method == "POST":
 
@@ -335,9 +299,12 @@ def edit_ticket(ticket_id):
     methods=["POST"]
 )
 @login_required
+@permission_required("ticket.delete")
 def delete_ticket(ticket_id):
 
-    ticket = get_owned_ticket(ticket_id)
+    ticket = get_ticket_for_action(
+    ticket_id, "ticket.delete"
+    )
 
     # Remove associated comments first
     db.session.execute(
@@ -360,9 +327,12 @@ def delete_ticket(ticket_id):
     methods=["POST"]
 )
 @login_required
+@permission_required("ticket.comment")
 def add_comment(ticket_id):
 
-    ticket = get_accessible_ticket(ticket_id)
+    ticket = get_ticket_for_action(
+    ticket_id, "ticket.comment"
+    )
 
     content = request.form.get("content", "").strip()
 
@@ -396,12 +366,12 @@ def add_comment(ticket_id):
     methods=["POST"]
 )
 @login_required
+@permission_required("ticket.status")
 def update_status(ticket_id):
 
-    if current_user.role not in ["agent", "admin"]:
-        abort(403)
-
-    ticket = get_accessible_ticket(ticket_id)
+    ticket = get_ticket_for_action(
+    ticket_id, "ticket.status"
+    )
 
     status = request.form.get("status", "")
 
@@ -430,24 +400,15 @@ def update_status(ticket_id):
                 ticket_id=ticket.id)
     )
 
-
-# Administrator permission check
-def require_admin():
-
-    if current_user.role != "admin":
-        abort(403)
-
-
 # Administrator dashboard
 @main.route("/admin")
 @login_required
+@permission_required("admin.dashboard")
 def admin_dashboard():
 
-    require_admin()
-
     tickets = db.session.execute(
-        db.select(Ticket)
-        .order_by(Ticket.created_at.desc())
+    ticket_scope("ticket.view")
+    .order_by(Ticket.created_at.desc())
     ).scalars().all()
 
     users = db.session.execute(
@@ -473,11 +434,12 @@ def admin_dashboard():
     methods=["POST"]
 )
 @login_required
+@permission_required("ticket.assign")
 def assign_ticket(ticket_id):
 
-    require_admin()
-
-    ticket = db.get_or_404(Ticket, ticket_id)
+    ticket = get_ticket_for_action(
+        ticket_id, "ticket.assign"
+    )
 
     agent_id = request.form.get("agent_id", "")
 
@@ -524,9 +486,11 @@ def assign_ticket(ticket_id):
     methods=["POST"]
 )
 @login_required
+@permission_required("user.manage_roles")
 def update_user_role(user_id):
 
-    require_admin()
+    if not 0 < user_id <= 2**63 - 1:
+        abort(404)
 
     user = db.get_or_404(User, user_id)
 

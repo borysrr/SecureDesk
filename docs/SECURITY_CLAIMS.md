@@ -57,3 +57,108 @@ Evidence references:
 Verdict:
 
 Limitations:
+
+
+----
+
+
+
+---
+
+## CL-03: Centralised Role-Based Access Control
+
+Security Requirement: SEC-03
+
+Responsible Member: Borys
+
+### AI-Generated Security Claim
+
+The proposed implementation centralises role
+permissions using a reusable permission
+decorator and a deny-by-default policy.
+
+Protected routes reject authenticated users
+who do not possess the required permission.
+
+Unknown roles and unrecognised permissions
+are denied.
+
+### Affected Files
+
+- app/authorization.py
+- app/routes.py
+
+### Verification Tests
+
+T-12 to T-16.
+
+### Implementation Commit
+
+Pending.
+
+### Verification Verdict
+
+Not assessed.
+
+### Limitations
+
+The effectiveness of the permission mechanism
+depends on correct integration into protected
+routes.
+
+Formal independent verification is required.
+
+---
+
+## CL-04: Object-Level Authorisation
+
+Security Requirement: SEC-04
+
+Responsible Member: Borys
+
+### AI-Generated Security Claim
+
+The proposed implementation restricts ticket
+database queries according to the current
+user's role, ownership and assignment.
+
+Ticket operations enforce action-specific
+permissions before retrieving protected
+ticket records.
+
+Inaccessible and nonexistent tickets return
+HTTP 404 where the operation itself is
+permitted.
+
+Subsequent requests evaluate current
+role and assignment information.
+
+### Affected Files
+
+- app/authorization.py
+- app/routes.py
+
+### Verification Tests
+
+T-17 to T-23.
+
+### Implementation Commit
+
+Pending.
+
+### Verification Verdict
+
+Not assessed.
+
+### Limitations
+
+Formal verification must assess direct
+HTTP requests, database state, reassignment
+and role changes.
+
+The implementation does not establish
+atomic authorisation across concurrent
+requests and permission changes.
+
+No claim of complete vulnerability
+elimination is made.
