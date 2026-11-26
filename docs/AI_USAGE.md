@@ -757,3 +757,75 @@ further consideration.
 ### Associated Git Commit
 
 3b55fba
+
+
+------
+
+
+
+---
+
+## AI-015: Secure Session Management Implementation
+
+Date: 26 November 2026
+AI Tool: ChatGPT
+Model: GPT-6.2
+Development Stage: v1 - Security Implementation
+
+### Purpose
+
+Implement SEC-02 to strengthen authenticated
+session handling and reduce session replay risks.
+
+### AI-Generated Output
+
+- Persistent server-side session model
+- Cryptographically random session identifiers
+- Session identifier hashing
+- Session creation and rotation
+- Server-side session validation
+- Inactivity expiration
+- Absolute session expiration
+- Logout revocation
+- Explicit cookie security configuration
+- Flask request validation integration
+- Login and logout route modifications
+- Preliminary testing instructions
+- AI security claim CL-02
+
+### Affected Files
+
+- app/session_security.py
+- app/__init__.py
+- app/routes.py
+- docs/SECURITY_CLAIMS.md
+
+### Database Changes
+
+New database table:
+
+server_sessions
+
+### Independent Human Verification
+
+[Record actual tests performed, tester
+name and observed results.]
+
+Where shortened session timeouts were used,
+record their exact configuration.
+
+### Limitations
+
+Formal session replay verification and
+automated security analysis remain pending.
+
+Local HTTP hosting does not provide
+encrypted transport.
+
+Concurrent requests, session record retention
+and database performance require further
+consideration.
+
+### Associated Git Commit
+
+Pending.

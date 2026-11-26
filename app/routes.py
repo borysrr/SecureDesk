@@ -1,6 +1,11 @@
 
 from app.login_security import authenticate_with_limits
 
+from app.session_security import (
+    start_secure_session,
+    revoke_current_session
+)
+
 from flask import (
     Blueprint, render_template, request,
     redirect, url_for, flash
@@ -125,18 +130,18 @@ def login():
         if result == "success":
 
             user = db.session.get(
-                User, user_id
+            User, user_id
             )
 
             if user is not None:
 
-                login_user(user)
+                if start_secure_session(user):
 
-                flash("Login successful.")
+                    flash("Login successful.")
 
-                return redirect(
-                    url_for("main.dashboard")
-                )
+                    return redirect(
+                        url_for("main.dashboard")
+                    )
 
         flash("Invalid email or password.")
 
@@ -181,15 +186,19 @@ def dashboard():
 
 
 # User logout
+
 @main.route("/logout", methods=["POST"])
 @login_required
 def logout():
 
-    logout_user()
+    revoke_current_session()
 
     flash("You have been logged out.")
 
-    return redirect(url_for("main.login"))
+    return redirect(
+        url_for("main.login")
+    )
+
 
 
 # Create a support ticket

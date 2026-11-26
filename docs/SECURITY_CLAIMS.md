@@ -140,6 +140,109 @@ against distributed denial-of-service attacks.
 
 ---
 
+
+
+
+---
+
+## CL-02: Secure Session Management
+
+Security Requirement: SEC-02
+
+Responsible Member:
+
+
+### AI-Generated Security Claim
+
+The implementation introduces persistent
+server-side session records to strengthen
+the existing Flask authentication mechanism.
+
+A cryptographically random 256-bit session
+identifier is generated after successful login.
+
+Only the SHA-256 hash of the session identifier
+is stored in the server-side database.
+
+Authenticated application requests are validated
+against the corresponding server-side session.
+
+Sessions expire after 15 minutes of inactivity
+or an absolute lifetime of eight hours.
+
+Logout revokes the corresponding server-side
+session record.
+
+Previously revoked or expired session cookies
+are designed to be rejected.
+
+Session cookies explicitly use HttpOnly and
+SameSite=Lax attributes.
+
+The Secure attribute is configurable for
+HTTPS deployments.
+
+### Affected Files
+
+- app/session_security.py
+- app/__init__.py
+- app/routes.py
+
+### Database Changes
+
+New table: server_sessions
+
+### Preliminary Implementation Testing
+
+[Record actual login, logout, session record,
+cookie attribute and expiration test results.]
+
+Shortened timeout configuration, if used:
+
+- Inactivity timeout: 10 seconds
+- Absolute lifetime: 30 seconds
+
+Normal configuration:
+
+- Inactivity timeout: 15 minutes
+- Absolute lifetime: 8 hours
+
+### Verification Tests
+
+T-07 to T-11.
+
+### Implementation Commit
+
+Pending.
+
+### Verification Verdict
+
+Not assessed - formal verification pending.
+
+### Limitations
+
+A stolen active session may remain usable
+until expiration or revocation.
+
+Server-side validation introduces additional
+database operations.
+
+Expired session records require an appropriate
+retention and cleanup policy.
+
+The local HTTP environment does not provide
+encrypted transport.
+
+Shortened timeout tests do not constitute
+real-time testing of the full timeout periods.
+
+Formal session replay testing remains pending.
+
+
+
+
+------
+
 ## CL-03: Centralised Role-Based Access Control
 
 Security Requirement: SEC-03
