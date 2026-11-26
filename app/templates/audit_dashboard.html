@@ -1,0 +1,146 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Security Audit - SecureDesk
+{% endblock %}
+
+{% block content %}
+
+<h1>Security Audit Logs</h1>
+
+<p>
+    Review security-sensitive application
+    activity and access-control events.
+</p>
+
+<section class="features">
+
+    <div class="card">
+
+        <h2>Displayed Events</h2>
+
+        <p class="ticket-count">
+            {{ events|length }}
+        </p>
+
+        <p>Latest 200 audit records.</p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Access Level</h2>
+
+        <p class="role-badge role-admin">
+            Administrator Only
+        </p>
+
+        <p>Read-only security records.</p>
+
+    </div>
+
+</section>
+
+<section class="ticket-section">
+
+    <h2>Security Event History</h2>
+
+    {% if events %}
+
+    <div class="table-wrapper">
+
+        <table class="ticket-table audit-table">
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Timestamp (UTC)</th>
+                    <th>Event</th>
+                    <th>Outcome</th>
+                    <th>Actor ID</th>
+                    <th>Resource</th>
+                    <th>Related User</th>
+                    <th>Details</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for event in events %}
+
+                <tr>
+
+                    <td>{{ event.id }}</td>
+
+                    <td>
+                        {{ event.created_at.strftime(
+                            "%Y-%m-%d %H:%M:%S"
+                        ) }}
+                    </td>
+
+                    <td>
+                        {{ event.event_type }}
+                    </td>
+
+                    <td>
+                        <span class="audit-outcome
+                                     audit-{{ event.outcome }}">
+                            {{ event.outcome }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ event.actor_id
+                           if event.actor_id is not none
+                           else "Unknown" }}
+                    </td>
+
+                    <td>
+
+                        {{ event.resource_type or "-" }}
+
+                        {% if event.resource_id is not none %}
+                            #{{ event.resource_id }}
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+                        {{ event.related_user_id
+                           if event.related_user_id is not none
+                           else "-" }}
+                    </td>
+
+                    <td>
+                        {{ event.detail or "-" }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+        <div class="card">
+            <p>No security audit events recorded.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+<a href="{{ url_for('main.admin_dashboard') }}"
+   class="action-btn">
+    Back to Administration
+</a>
+
+{% endblock %}

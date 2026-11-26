@@ -511,3 +511,40 @@ footer {
     padding: 9px 14px;
     font-size: 13px;
 }
+
+
+/* SEC-05: Security audit dashboard */
+
+.audit-table {
+    font-size: 13px;
+}
+
+.audit-table td {
+    overflow-wrap: anywhere;
+}
+
+.audit-outcome {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.audit-success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.audit-failed,
+.audit-denied,
+.audit-denied_or_missing {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.audit-restricted,
+.audit-authentication_required {
+    background: #fef3c7;
+    color: #92400e;
+}

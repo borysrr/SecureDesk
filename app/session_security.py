@@ -19,6 +19,7 @@ from flask_login import (
 )
 
 from app import db
+from app.audit_security import record_audit
 
 
 # SEC-02: Persistent server-side sessions
@@ -88,6 +89,15 @@ def start_secure_session(user):
     try:
 
         db.session.add(record)
+
+        record_audit(
+            "login",
+            "success",
+            actor_id=user.id,
+            resource_type="user",
+            resource_id=user.id
+        )
+
         db.session.commit()
 
     except Exception:
@@ -105,6 +115,7 @@ def start_secure_session(user):
 
 # Revoke the currently authenticated session.
 
+
 def revoke_current_session():
 
     token = session.get("auth_session")
@@ -117,7 +128,7 @@ def revoke_current_session():
 
         table = ServerSession.__table__
 
-        db.session.execute(
+        result = db.session.execute(
             table.update()
             .where(
                 table.c.token_hash ==
@@ -133,15 +144,41 @@ def revoke_current_session():
             )
         )
 
+        if result.rowcount == 1:
+
+            record_audit(
+                "session_revoked",
+                "success",
+                actor_id=current_user.id,
+                resource_type="session"
+            )
+
         db.session.commit()
 
     session.clear()
     logout_user()
 
 
+
 # Clear an invalid browser session.
 
+
 def reject_invalid_session():
+
+    actor_id = (
+        current_user.id
+        if current_user.is_authenticated
+        else None
+    )
+
+    record_audit(
+        "session_rejected",
+        "denied",
+        actor_id=actor_id,
+        resource_type="session"
+    )
+
+    db.session.commit()
 
     session.clear()
     logout_user()
@@ -152,6 +189,7 @@ def reject_invalid_session():
     )
 
     return redirect(url_for("main.login"))
+
 
 
 # Validate authenticated requests before

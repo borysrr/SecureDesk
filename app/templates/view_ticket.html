@@ -206,7 +206,7 @@
             <form method="POST"
                   action="{{ url_for('main.delete_ticket',
                                      ticket_id=ticket.id) }}"
-                  onsubmit="return confirm('Delete this ticket permanently?');">
+                  data-confirm="Are you sure you want to delete this ticket?">
 
                 <input type="hidden"
                        name="csrf_token"

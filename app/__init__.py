@@ -71,6 +71,25 @@ def create_app():
     from app.session_security import validate_secure_session
 
     app.before_request(validate_secure_session)
+
+    from app.audit_security import (
+        audit_denied_response,
+        audit_unauthenticated
+    )
+
+    app.after_request(audit_denied_response)
+
+        # SEC-06: Browser security headers
+
+    from app.browser_security import (
+        apply_security_headers
+    )
+
+    app.after_request(apply_security_headers)
+
+    login_manager.unauthorized_handler(
+        audit_unauthenticated
+    )
     
     # Register routes
     from app.routes import main
