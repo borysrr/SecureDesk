@@ -1,4 +1,6 @@
 
+from app.login_security import authenticate_with_limits
+
 from flask import (
     Blueprint, render_template, request,
     redirect, url_for, flash
@@ -79,30 +81,67 @@ def register():
 
 
 # User login
+
 @main.route("/login", methods=["GET", "POST"])
 def login():
 
     if current_user.is_authenticated:
-        return redirect(url_for("main.dashboard"))
+
+        return redirect(
+            url_for("main.dashboard")
+        )
 
     if request.method == "POST":
 
-        email = request.form.get("email", "").strip().lower()
-        password = request.form.get("password", "")
+        email = request.form.get(
+            "email", ""
+        ).strip().lower()
 
-        user = db.session.execute(
-            db.select(User).filter_by(email=email)
-        ).scalar_one_or_none()
+        password = request.form.get(
+            "password", ""
+        )
 
-        if user and check_password_hash(
-            user.password_hash, password
-        ):
-            login_user(user)
-            return redirect(url_for("main.dashboard"))
+        ip_address = (
+            request.remote_addr or "unknown"
+        )
+
+        result, user_id = authenticate_with_limits(
+            email,
+            password,
+            ip_address
+        )
+
+        if result == "restricted":
+
+            flash(
+                "Too many login attempts. "
+                "Please try again later."
+            )
+
+            return render_template(
+                "login.html"
+            ), 429
+
+        if result == "success":
+
+            user = db.session.get(
+                User, user_id
+            )
+
+            if user is not None:
+
+                login_user(user)
+
+                flash("Login successful.")
+
+                return redirect(
+                    url_for("main.dashboard")
+                )
 
         flash("Invalid email or password.")
 
     return render_template("login.html")
+
 
 
 # User dashboard
