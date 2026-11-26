@@ -11,8 +11,6 @@ Model: GPT-6.2
 
 Development Stage: v0 - Baseline
 
-Responsible Member: [Your name]
-
 ### Purpose
 
 Generate the initial project structure and
@@ -79,7 +77,6 @@ Date: 24 November 2026
 AI Tool: ChatGPT
 Model: GPT-6.2
 Development Stage: v0 - Baseline
-Responsible Member: [Your name]
 
 ### Purpose
 
@@ -135,7 +132,6 @@ Date: 24 November 2026
 AI Tool: ChatGPT
 Model: GPT-6.2
 Development Stage: v0 - Baseline
-Responsible Member: [Your name]
 
 ### Purpose
 
@@ -198,7 +194,6 @@ Date: 24 November 2026
 AI Tool: ChatGPT
 Model: GPT-6.2
 Development Stage: v0 - Baseline
-Responsible Member: [Your name]
 
 ### Purpose
 
@@ -254,7 +249,6 @@ Date: 24 November 2026
 AI Tool: ChatGPT
 Model: GPT-6.2
 Development Stage: v0 - Baseline
-Responsible Member: [Your name]
 
 ### Purpose
 
@@ -311,7 +305,6 @@ Date: 24 November 2026
 AI Tool: ChatGPT
 Model: GPT-6.2
 Development Stage: v0 - Baseline
-Responsible Member: [Your name]
 
 ### Purpose
 
@@ -366,7 +359,6 @@ Date: 24 November 2026
 AI Tool: ChatGPT
 Model: GPT-6.2
 Development Stage: v0 - Baseline
-Responsible Member: [Your name]
 
 ### Purpose
 
@@ -420,7 +412,6 @@ Date: 24 November 2026
 AI Tool: ChatGPT
 Model: GPT-6.2
 Development Stage: v0 - Baseline
-Responsible Member: [Your name]
 
 ### Purpose
 
@@ -472,7 +463,6 @@ Date: 24 November 2026
 AI Tool: ChatGPT
 Model: GPT-6.2
 Development Stage: v0 - Baseline
-Responsible Member: [Your name]
 
 ### Purpose
 
@@ -522,7 +512,6 @@ Date: 24 November 2026
 AI Tool: ChatGPT
 Model: GPT-6.2
 Development Stage: Requirements and Design
-Responsible Member: [Your name]
 
 ### Purpose
 
@@ -574,7 +563,6 @@ Date: 26 November 2026
 AI Tool: ChatGPT
 Model: GPT-6.2
 Development Stage: Requirements and Design
-Responsible Member: [Your name]
 
 ### Purpose
 
@@ -628,3 +616,79 @@ architecture, use cases and data flows.
 ### Associated Git Commit
 
 3525ecc
+
+
+--------
+
+
+
+---
+
+## AI-012: Threat Modelling and Verification Planning
+
+Date: 26 November 2026
+AI Tool: ChatGPT
+Model: GPT-6.2
+Development Stage: Requirements and Design
+
+### Purpose
+
+Identify security threats against SecureDesk
+and establish an independent security
+verification plan before v1 implementation.
+
+### AI-Generated Output
+
+- STRIDE threat model
+- Asset identification
+- Threat actor identification
+- Trust boundary analysis
+- Qualitative risk assessment methodology
+- Threat register
+- Requirement traceability
+- Manual security verification plan
+- Automated testing plan
+- Regression testing plan
+- Security claim documentation template
+- Security findings documentation template
+
+### Affected Files
+
+- docs/THREAT_MODEL.md
+- docs/VERIFICATION_PLAN.md
+- docs/SECURITY_CLAIMS.md
+- docs/SECURITY_FINDINGS.md
+
+### Reference Material
+
+Microsoft Threat Modeling Tool threats.
+
+OWASP Threat Modeling Cheat Sheet.
+
+### Independent Human Verification
+
+Pending group review.
+
+Review the proposed threats, risk scores,
+security test cases and requirement mappings
+against the actual application.
+
+Record agreed changes and group responsibilities.
+
+### Limitations
+
+Threat scores represent proposed qualitative
+risk estimates.
+
+Identified threats do not constitute
+confirmed vulnerabilities.
+
+The verification plan has not been executed.
+
+No security claims have been independently
+verified during this activity.
+
+### Associated Git Commit
+
+Pending.
+
