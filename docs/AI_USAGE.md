@@ -559,3 +559,72 @@ or independently verified.
 ### Associated Git Commit
 
 2a94a26
+
+
+-------
+
+
+
+
+---
+
+## AI-011: Architecture and System Design
+
+Date: 26 November 2026
+AI Tool: ChatGPT
+Model: GPT-6.2
+Development Stage: Requirements and Design
+Responsible Member: [Your name]
+
+### Purpose
+
+Document the SecureDesk baseline architecture,
+system actors, business processes, data flows,
+trust boundaries and application attack surface.
+
+### AI-Generated Output
+
+- System architecture diagram
+- UML-style use case diagram
+- Level 1 Data Flow Diagram
+- Architecture documentation
+- Trust boundary identification
+- Critical business flow description
+- Initial attack surface identification
+
+### Affected Files
+
+- docs/ARCHITECTURE.md
+- docs/diagrams/SYSTEM_ARCHITECTURE.md
+- docs/diagrams/USE_CASE_DIAGRAM.md
+- docs/diagrams/DFD_LEVEL_1.md
+
+### Independent Human Verification
+
+Pending.
+
+Compare the diagrams against the v0 source
+code, database models and application routes.
+
+Confirm that the depicted roles, components
+and data flows match the actual implementation.
+
+Check that the Mermaid diagrams render
+correctly on GitHub.
+
+Record any corrections following group review.
+
+### Limitations
+
+The diagrams represent the baseline application
+and do not establish the effectiveness of
+its security mechanisms.
+
+Planned v1 controls have not yet been implemented.
+
+The diagrams use Mermaid to represent logical
+architecture, use cases and data flows.
+
+### Associated Git Commit
+
+Pending.
