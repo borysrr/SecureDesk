@@ -166,10 +166,74 @@ provide encrypted transport. A production
 deployment would require HTTPS and additional
 deployment security controls.
 
-## 11. Review Status
+-----
 
-Status: Draft - Pending group review
 
-Reviewed by: [Group member names]
 
-Review date: [Date]
+---
+
+## v1 Security Architecture
+
+The v1 application extends the functional
+v0 baseline with six AI-assisted security
+implementations.
+
+### Implemented Security Components
+
+| Requirement | Component | Purpose |
+|---|---|---|
+| SEC-01 | login_security.py | Persistent login rate limiting |
+| SEC-02 | session_security.py | Session validation and revocation |
+| SEC-03 | authorization.py | Centralised role permissions |
+| SEC-04 | authorization.py | Object-level access restrictions |
+| SEC-05 | audit_security.py | Persistent security audit logging |
+| SEC-06 | browser_security.py | Browser security headers and CSP |
+
+### Updated Architecture Diagrams
+
+- [v1 System Architecture](diagrams/v1-system-architecture.md)
+- [v1 Use Case Diagram](diagrams/v1-use-case.md)
+- [v1 Level 1 DFD](diagrams/v1-dfd-level-1.md)
+
+### Database Evolution
+
+The v0 database contained three tables:
+
+- users
+- tickets
+- comments
+
+The v1 implementation introduces:
+
+- login_attempts
+- login_restrictions
+- server_sessions
+- audit_events
+
+### Security Design Limitations
+
+The application is hosted locally using HTTP.
+
+Audit records are not cryptographically
+tamper-evident.
+
+SQLite is used for persistent storage,
+with potential concurrency and scalability
+limitations.
+
+Content Security Policy provides
+defence-in-depth rather than complete
+protection against all XSS vulnerabilities.
+
+The effectiveness of all six security
+implementations remains subject to
+independent verification.
+
+### Version Preservation
+
+The original v0 functional baseline remains
+preserved separately.
+
+The integrated v1 implementation will be
+preserved before formal security verification
+and remediation.
