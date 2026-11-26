@@ -692,3 +692,68 @@ verified during this activity.
 
 530159b
 
+--------
+
+
+
+
+
+---
+
+## AI-014: Login Rate Limiting Implementation
+
+Date: 26 November 2026
+AI Tool: ChatGPT
+Model: GPT-6.2
+Development Stage: v1 - Security Implementation
+
+### Purpose
+
+Implement SEC-01 to protect SecureDesk
+against repeated password-guessing attempts.
+
+### AI-Generated Output
+
+- Account-based login rate limiting
+- Source-IP-based login rate limiting
+- Persistent failed login attempt tracking
+- Temporary authentication restrictions
+- Automatic restriction expiration
+- Expired record cleanup
+- Dummy password hashing
+- Generic authentication error handling
+- HTTP 429 responses
+- Preliminary testing instructions
+- AI security claim CL-01
+
+### Affected Files
+
+- app/login_security.py
+- app/routes.py
+- docs/SECURITY_CLAIMS.md
+
+### Database Changes
+
+Two additional database tables:
+
+- login_attempts
+- login_restrictions
+
+### Independent Human Verification
+
+[Record the actual checks performed,
+tester name and observed results.]
+
+### Limitations
+
+Formal independent security verification
+remains pending.
+
+Account lockout abuse, shared IP addresses,
+authentication timing differences and
+concurrent database performance require
+further consideration.
+
+### Associated Git Commit
+
+3b55fba
