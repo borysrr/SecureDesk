@@ -94,7 +94,7 @@ T-12 to T-16.
 
 ### Implementation Commit
 
-Pending.
+2ab1593
 
 ### Verification Verdict
 
@@ -144,7 +144,7 @@ T-17 to T-23.
 
 ### Implementation Commit
 
-Pending.
+2ab1593
 
 ### Verification Verdict
 
