@@ -650,3 +650,48 @@ Pending.
 
 Pending.
 
+
+## v2 Regression Testing
+
+### Objective
+
+Verify that the remediation resolves F-01 without
+introducing regressions into existing security controls.
+
+### Regression Results
+
+| Test | Result |
+|---|---|
+| R-01 Authentication | PASS |
+| R-02 Session security | PASS |
+| R-03 Role-based access | PASS |
+| R-04 Ticket ownership | PASS |
+| R-05 Audit logging | PASS |
+| R-06 XSS protection | PASS |
+| R-07 Ticket CRUD | PASS |
+| Bandit | PASS - 0 issues |
+| pip-audit | PASS - 0 known vulnerabilities |
+| Server header inspection | PASS |
+| ZAP server disclosure retest | PASS |
+
+### Remediation Verification
+
+The v1 application disclosed Werkzeug and Python
+versions in its HTTP Server response header.
+
+Following remediation, the header returned SecureDesk.
+
+A repeated OWASP ZAP scan confirmed that the original
+server version disclosure alert was no longer reported.
+
+### Conclusion
+
+F-01 was successfully remediated and retested.
+
+F-02 remains inconclusive because exploitability
+was not conclusively established.
+
+### Evidence
+
+Evidence directory: evidence/v2/regression/
+

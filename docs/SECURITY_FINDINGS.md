@@ -107,3 +107,24 @@ and regression testing.
 - Impact: No successful script execution was demonstrated.
 - Action: Review login template output escaping and
   retain as a residual assessment limitation.
+## v2 Remediation Results
+
+### F-01 — Server Version Information Disclosure
+
+- Modified file: run.py
+- Remediation: Custom Werkzeug request handler.
+- Before: Werkzeug/3.1.9 Python/3.12.0
+- After: SecureDesk
+- Retest method: HTTP header inspection using curl.
+- Retest result: PASS
+- Status: Remediated
+- Limitation: Applies to the local application server.
+
+### F-02 — Potential Login Page XSS
+
+- Reviewed file: app/templates/login.html
+- No unsafe rendering of submitted input identified.
+- No successful script execution established.
+- No template modifications required.
+- Status: Inconclusive
+- Limitation: Complete exploitability was not established.
