@@ -1085,3 +1085,59 @@ verification.
 ### Associated Git Commit
 
 b9bd9ea
+
+## AI-019 — v2 Server Version Disclosure Remediation
+
+- Date: 27 November 2026
+- AI tool: ChatGPT
+- Model: GPT-6.2
+- Purpose: Remediate confirmed security finding F-01.
+- Application version: v2
+- Branch: feature/v2-remediation
+
+### Representative Prompt
+
+"Give me exact cmd so I dont do it wrong or in the wrong place."
+
+### AI-Generated Output
+
+AI recommended implementing a custom Werkzeug request
+handler that overrides version_string() to prevent
+disclosure of Werkzeug and Python version information.
+AI also provided implementation and retesting commands.
+
+### Affected File
+
+- run.py
+
+### Associated Commit
+
+5d31df93417b241900fb8af70cf749f2a73ea378
+
+### Independent Human Verification
+
+The group member implemented the suggested remediation
+and inspected the changes using git diff.
+
+Python syntax validation completed without errors.
+
+The HTTP response header was independently tested using:
+
+curl -sI http://127.0.0.1:5001/ | grep -i '^Server:'
+
+Before remediation:
+Server: Werkzeug/3.1.9 Python/3.12.0
+
+After remediation:
+Server: SecureDesk
+
+### Outcome
+
+PASS — Server software version information was no
+longer disclosed in the tested HTTP response header.
+
+### Limitations
+
+The remediation applies to the local application
+server and does not replace production deployment
+security requirements.
