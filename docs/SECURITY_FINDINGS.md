@@ -79,3 +79,31 @@ To be completed after security testing.
 
 To be completed after remediation
 and regression testing.
+
+
+-----
+
+
+## F-01 — Server Version Information Disclosure
+
+- Version: v1
+- Detection method: OWASP ZAP and manual HTTP inspection
+- Severity: Low
+- Status: Confirmed
+- Cause: Default Werkzeug development server header
+- Impact: Disclosure of server and Python versions
+- Remediation: Remove version information in v2
+- Retest: Inspect HTTP headers and repeat ZAP scanning
+
+## F-02 — Potential XSS Through HTML Attributes
+
+- Version: v1
+- Detection method: OWASP ZAP 2.17.0
+- Affected page: /login
+- Severity: Informational
+- Status: Inconclusive
+- Observation: ZAP identified potentially user-controlled
+  HTML attributes on the login page.
+- Impact: No successful script execution was demonstrated.
+- Action: Review login template output escaping and
+  retain as a residual assessment limitation.
